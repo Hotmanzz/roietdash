@@ -607,7 +607,7 @@
 
   <!-- INTERACTIVE DETAIL MODAL -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" onclick="closeModalOnBackdrop(event)">
-    <div class="bg-white rounded-3xl shadow-2xl border border-purple-100 max-w-lg w-full overflow-hidden animate-fadeIn">
+    <div class="bg-white rounded-3xl shadow-2xl border border-purple-100 max-w-3xl w-full overflow-hidden animate-fadeIn flex flex-col max-h-[90vh]">
       <!-- Modal Header -->
       <div class="bg-gradient-to-r from-purple-800 via-purple-700 to-amber-500 p-5 text-white flex items-start justify-between gap-3">
         <div class="flex items-start gap-3">
@@ -625,24 +625,31 @@
       </div>
 
       <!-- Modal Body -->
-      <div class="p-5 space-y-4">
+      <div class="p-5 space-y-4 overflow-y-auto">
         <p id="modalDesc" class="text-sm text-gray-600 leading-relaxed"></p>
 
         <!-- Mock Stats inside Modal -->
         <div class="grid grid-cols-2 gap-3 bg-pea-bg p-3.5 rounded-2xl border border-purple-100">
           <div>
-            <p class="text-[11px] text-gray-500">สถานะล่าสุด</p>
-            <p id="modalStatus" class="text-sm font-bold text-purple-800 mt-0.5">พร้อมใช้งาน</p>
+            <p class="text-[11px] text-gray-500">จำนวนรายการในชีต</p>
+            <p id="modalStatus" class="text-sm font-bold text-purple-800 mt-0.5">–</p>
           </div>
           <div>
-            <p class="text-[11px] text-gray-500">ข้อมูลสรุป</p>
-            <p id="modalMetric" class="text-sm font-bold text-amber-600 mt-0.5">อัปเดตวันนี้</p>
+            <p class="text-[11px] text-gray-500">โหลดข้อมูลล่าสุด</p>
+            <p id="modalMetric" class="text-sm font-bold text-amber-600 mt-0.5">–</p>
           </div>
         </div>
 
-        <div class="text-xs text-gray-500 flex items-center gap-2 bg-amber-50/70 border border-amber-100 p-3 rounded-xl">
-          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
-          <span>สามารถนำ URL จริงของ Google Sheets, Apps Script หรือ Looker Studio มาผูกกับปุ่มนี้ได้ทันที</span>
+        <div class="border border-purple-100 rounded-2xl overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-purple-50/60 border-b border-purple-100">
+            <span class="text-xs font-bold text-gray-800">ข้อมูลจาก Google Sheets</span>
+            <div class="flex items-center gap-3">
+              <label class="text-[11px] text-gray-600 flex items-center gap-1"><input id="mSampleChk" type="checkbox" onchange="renderModalTable()"> แสดงแถวตัวอย่าง</label>
+              <button onclick="loadModalSheet()" class="text-[11px] font-semibold text-purple-700 hover:underline">รีเฟรช</button>
+            </div>
+          </div>
+          <div class="overflow-auto max-h-[45vh]"><table class="w-full text-xs"><thead id="mHead" class="sticky top-0 bg-white"></thead><tbody id="mBody"></tbody></table></div>
+          <p id="mMsg" class="px-3.5 py-3 text-xs text-gray-500"></p>
         </div>
       </div>
 
@@ -651,10 +658,10 @@
         <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-200 transition">
           ปิดหน้าต่าง
         </button>
-        <button onclick="simulateOpenLink()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          เปิดระบบงาน (จำลอง)
-        </button>
+        <a id="modalSheetLink" href="#" target="_blank" rel="noopener" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+          <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
+          เปิด Google Sheets
+        </a>
       </div>
     </div>
   </div>
@@ -882,8 +889,9 @@
       document.getElementById('modalCategoryBadge').textContent = item.catLabel;
       document.getElementById('modalTitle').textContent = item.title;
       document.getElementById('modalDesc').textContent = item.desc;
-      document.getElementById('modalStatus').textContent = item.status;
-      document.getElementById('modalMetric').textContent = item.metric;
+      modalTopic = id;
+      const sl = document.getElementById('modalSheetLink');
+      if (SHEET_IDS[id]) { sl.href = sheetEditUrl(id); sl.classList.remove('hidden'); } else { sl.href = '#'; sl.classList.add('hidden'); }
 
       document.getElementById('modalIconWrap').innerHTML = `<i data-lucide="${item.icon}" class="w-5 h-5 text-amber-200"></i>`;
       lucide.createIcons();
@@ -891,6 +899,51 @@
       const modal = document.getElementById('detailModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      loadModalSheet();
+    }
+
+    // ---- ตารางข้อมูลชีตในหน้าต่างหัวข้อ ----
+    let modalTopic = null, modalData = [], modalSeq = 0;
+    async function loadModalSheet() {
+      const n = modalTopic, seq = ++modalSeq;
+      const msg = document.getElementById('mMsg');
+      document.getElementById('mHead').textContent = ''; document.getElementById('mBody').textContent = '';
+      document.getElementById('modalStatus').textContent = '…';
+      document.getElementById('modalMetric').textContent = '…';
+      if (!SHEET_IDS[n]) { msg.textContent = 'หัวข้อนี้ยังไม่มีชีต'; return; }
+      msg.textContent = 'กำลังโหลดข้อมูล…';
+      try {
+        const res = await fetch(sheetCsvUrl(n), { cache: 'no-store' });
+        if (!res.ok) throw new Error('http ' + res.status);
+        const text = await res.text();
+        if (/^\s*<(!doctype|html)/i.test(text)) throw new Error('login');
+        if (seq !== modalSeq) return;
+        modalData = parseCsv(text.replace(/^\uFEFF/, ''));
+        document.getElementById('modalMetric').textContent = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+        renderModalTable();
+      } catch (e) {
+        if (seq !== modalSeq) return;
+        modalData = [];
+        document.getElementById('modalStatus').textContent = '–';
+        document.getElementById('modalMetric').textContent = 'โหลดไม่สำเร็จ';
+        msg.textContent = 'อ่านชีตไม่ได้ ลองกดรีเฟรช หรือกด "เปิด Google Sheets" เพื่อดูในชีตโดยตรง';
+      }
+    }
+    function renderModalTable() {
+      const head = document.getElementById('mHead'), body = document.getElementById('mBody'), msg = document.getElementById('mMsg');
+      head.textContent = ''; body.textContent = '';
+      if (!modalData.length) return;
+      const cols = modalData[0];
+      const real = modalData.slice(1).filter(r => !/^\s*\(ตัวอย่าง\)/.test(r[0] || ''));
+      const rows = document.getElementById('mSampleChk').checked ? modalData.slice(1) : real;
+      document.getElementById('modalStatus').textContent = real.length + ' รายการ';
+      const htr = head.insertRow(); htr.className = 'text-left text-gray-500 border-b border-purple-100';
+      cols.forEach(c => { const th = document.createElement('th'); th.className = 'py-2 px-3 font-semibold whitespace-nowrap'; th.textContent = c; htr.appendChild(th); });
+      rows.forEach(r => {
+        const tr = body.insertRow(); tr.className = 'border-b border-purple-50 hover:bg-purple-50/40';
+        cols.forEach((_, i) => { const td = tr.insertCell(); td.className = 'py-1.5 px-3 whitespace-nowrap'; td.textContent = r[i] || ''; });
+      });
+      msg.textContent = rows.length ? '' : 'ยังไม่มีข้อมูลจริงในชีตนี้ (มีแต่แถวตัวอย่าง) กด "เปิด Google Sheets" เพื่อเพิ่มข้อมูล';
     }
 
     function closeModal() {
