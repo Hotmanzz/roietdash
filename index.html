@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Dashboard ผปบ.รอ | แผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด</title>
-  <meta name="claude:search" content="Operations and maintenance dashboard for the Roi Et provincial electricity office (PEA), fiscal year 2569. Shows budget and WBS usage, a per-topic data repository with CSV import, outage schedules, vehicle bookings and reports with KPI cards and charts, plus a searchable menu of 23 tools. Purple and amber theme, Thai language." />
+  <meta name="claude:search" content="Operations and maintenance dashboard for the Roi Et provincial electricity office (PEA), fiscal year 2569. Shows budget and WBS usage, a per-topic data repository with CSV import, outage schedules and reports with KPI cards and charts, plus a searchable menu of 10 tools. Purple and amber theme, Thai language." />
 
   <!-- Google Fonts: Prompt & Sarabun -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,38 +137,28 @@
         <button data-view="budget" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
           <i data-lucide="wallet" class="w-4 h-4 text-purple-600"></i>
           <span>งบประมาณ &amp; WBS</span>
-          <span class="ml-auto text-[11px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-semibold">6</span>
+          <span class="ml-auto text-[11px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-semibold">2</span>
         </button>
 
         <button data-view="operations" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
           <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-600"></i>
           <span>แผนงาน &amp; ปฏิบัติการ</span>
-          <span class="ml-auto text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">8</span>
+          <span class="ml-auto text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">7</span>
         </button>
 
-        <button data-view="vehicles" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
-          <i data-lucide="truck" class="w-4 h-4 text-purple-600"></i>
-          <span>ยานพาหนะ &amp; เครื่องมือ</span>
-          <span class="ml-auto text-[11px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">3</span>
-        </button>
 
         <button data-view="reports" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
           <i data-lucide="file-spreadsheet" class="w-4 h-4 text-purple-600"></i>
           <span>รายงาน &amp; เอกสาร</span>
-          <span class="ml-auto text-[11px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-semibold">5</span>
+          <span class="ml-auto text-[11px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-semibold">1</span>
         </button>
 
         <button data-view="repo" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
           <i data-lucide="database" class="w-4 h-4 text-purple-600"></i>
           <span>คลังข้อมูล</span>
-          <span class="ml-auto text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">23</span>
+          <span class="ml-auto text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">10</span>
         </button>
 
-        <button data-view="tools" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
-          <i data-lucide="qr-code" class="w-4 h-4 text-purple-600"></i>
-          <span>คู่มือ &amp; QR Easy</span>
-          <span class="ml-auto text-[11px] bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-semibold">1</span>
-        </button>
 
         <div class="pt-4 mt-4 border-t border-purple-50">
           <p class="px-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">สรุปด่วนประจำวัน</p>
@@ -194,9 +184,7 @@
             <p class="text-xs font-semibold text-gray-800 truncate">เจ้าหน้าที่ ผปบ.รอ.</p>
             <p class="text-[11px] text-gray-500 truncate">กฟจ.ร้อยเอ็ด • ประจำปี 2569</p>
           </div>
-          <button onclick="openModalById(16)" title="สร้าง QR Easy" class="p-2 rounded-lg text-purple-700 hover:bg-purple-100 transition">
-            <i data-lucide="qr-code" class="w-4 h-4"></i>
-          </button>
+
         </div>
       </div>
     </aside>
@@ -223,7 +211,7 @@
           <input
             id="globalSearch"
             type="text"
-            placeholder="ค้นหาเมนู เช่น งบทำการ, WBS, ปฏิทินดับไฟ, รถกระเช้า, PR PO..."
+            placeholder="ค้นหาเมนู เช่น งบทำการ, WBS, ปฏิทินดับไฟ, แผนงาน, ละเมิดพาดสาย..."
             class="w-full pl-10 pr-10 py-2.5 text-sm bg-pea-bg border border-purple-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-400 transition"
           />
           <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700" onclick="clearSearch()">
@@ -233,13 +221,10 @@
 
         <!-- Right Quick Actions -->
         <div class="flex items-center gap-2 shrink-0">
-          <button onclick="openModalById(6)" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-semibold shadow-sm hover:brightness-105 transition">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>PEA O&amp;M Case</span>
-          </button>
+
           <button onclick="openAllLinksView()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-purple-100 text-purple-800 text-xs font-semibold hover:bg-purple-200 transition">
             <i data-lucide="grid" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">ทั้งหมด 23 หัวข้อ</span>
+            <span class="hidden sm:inline">ทั้งหมด 10 หัวข้อ</span>
           </button>
         </div>
       </header>
@@ -268,7 +253,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 class="text-xl lg:text-2xl font-bold text-gray-900">ศูนย์ติดตามข้อมูล ผปบ.รอ. <span class="text-purple-700">(กฟจ.ร้อยเอ็ด)</span></h1>
-              <p class="text-xs lg:text-sm text-gray-500 mt-0.5">สรุปภาพรวมงบประมาณ แผนงานปฏิบัติการ ยานพาหนะ และรายงานประจำปี 2569</p>
+              <p class="text-xs lg:text-sm text-gray-500 mt-0.5">สรุปภาพรวมงบประมาณ แผนงานปฏิบัติการ และรายงานประจำปี 2569</p>
             </div>
             <div class="flex items-center gap-2">
               <span id="currentDateBadge" class="inline-flex items-center gap-1.5 text-xs font-medium bg-white border border-purple-100 text-gray-700 px-3 py-1.5 rounded-xl shadow-sm">
@@ -278,8 +263,8 @@
             </div>
           </div>
 
-          <!-- ROW 1: KPI CARDS (4 Cards) -->
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 lg:gap-4">
+          <!-- ROW 1: KPI CARDS (3 Cards) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-4">
             <!-- KPI 1 -->
             <button onclick="openModalById(1)" class="text-left bg-white rounded-2xl p-4 border border-purple-100/80 shadow-card hover:shadow-md hover:-translate-y-0.5 transition-all group">
               <div class="flex items-center justify-between mb-3">
@@ -307,27 +292,14 @@
             </button>
 
             <!-- KPI 3 -->
-            <button onclick="openModalById(6)" class="text-left bg-white rounded-2xl p-4 border border-purple-100/80 shadow-card hover:shadow-md hover:-translate-y-0.5 transition-all group">
-              <div class="flex items-center justify-between mb-3">
-                <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition">
-                  <i data-lucide="alert-circle" class="w-4 h-4"></i>
-                </div>
-                <span class="text-[11px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">ค้างอยู่</span>
-              </div>
-              <p class="text-[11px] text-gray-500 font-medium truncate">เคสค้าง PEA O&amp;M</p>
-              <p id="k3v" class="text-xl font-bold text-gray-900 mt-0.5">…</p>
-              <p id="k3s" class="text-[10px] text-gray-400 mt-1">กำลังโหลด</p>
-            </button>
-
-            <!-- KPI 4 -->
             <button onclick="openModalById(7)" class="text-left bg-white rounded-2xl p-4 border border-purple-100/80 shadow-card hover:shadow-md hover:-translate-y-0.5 transition-all group">
               <div class="flex items-center justify-between mb-3">
                 <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
                   <i data-lucide="map" class="w-4 h-4"></i>
                 </div>
-                <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">2569</span>
+                <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">2570</span>
               </div>
-              <p class="text-[11px] text-gray-500 font-medium truncate">คุมเลขที่ผัง 2569</p>
+              <p class="text-[11px] text-gray-500 font-medium truncate">คุมเลขที่ผัง 2570</p>
               <p id="k4v" class="text-xl font-bold text-gray-900 mt-0.5">…</p>
               <p id="k4s" class="text-[10px] text-gray-400 mt-1">กำลังโหลด</p>
             </button>
@@ -347,10 +319,10 @@
                   <span>PEA O&amp;M Smart Portal • กฟจ.ร้อยเอ็ด</span>
                 </div>
                 <h2 class="text-xl lg:text-2xl font-bold leading-snug">
-                  ระบบติดตามงบประมาณ แผนงาน และยานพาหนะ<br class="hidden sm:block">แผนกปฏิบัติการและบำรุงรักษา (ผปบ.รอ.)
+                  ระบบติดตามงบประมาณและแผนงาน<br class="hidden sm:block">แผนกปฏิบัติการและบำรุงรักษา (ผปบ.รอ.)
                 </h2>
                 <p class="text-xs lg:text-sm text-purple-100/85 mt-2 max-w-xl leading-relaxed">
-                  รวบรวมเครื่องมือสำคัญทั้ง 23 รายการ ตั้งแต่การคุมงบทำการ WBS, ปฏิทินงานดับไฟ, PEA O&amp;M Smart Case, การจองคิวรถกระเช้า ไปจนถึงการติดตาม PR/PO ในที่เดียว
+                  รวบรวมเครื่องมือสำคัญทั้ง 10 รายการ ตั้งแต่การคุมงบทำการ WBS, ปฏิทินงานดับไฟ, แผนงานแต่ละทีม ไปจนถึงงานละเมิดพาดสายสื่อสาร ในที่เดียว
                 </p>
               </div>
 
@@ -363,10 +335,7 @@
                   <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
                   ปฏิทินงานดับไฟ
                 </button>
-                <button onclick="openModalById(15)" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur-sm border border-white/20 transition flex items-center gap-1.5">
-                  <i data-lucide="activity" class="w-3.5 h-3.5"></i>
-                  วัดโหลดหม้อแปลง PEA RO
-                </button>
+
               </div>
             </div>
 
@@ -377,25 +346,11 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                   <h3 class="text-sm font-bold text-gray-900">งานค้างที่ต้องดูแล</h3>
                 </div>
-                <span class="text-xs font-bold text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-full">21 รายการ</span>
+                <span class="text-xs font-bold text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-full">6 รายการ</span>
               </div>
 
               <div class="space-y-2.5 flex-1">
-                <button onclick="openModalById(6)" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-rose-50/70 hover:bg-rose-50 transition text-left">
-                  <div class="flex items-center gap-2.5">
-                    <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600 shrink-0"></i>
-                    <span class="text-xs font-medium text-gray-800">เคสค้าง PEA O&amp;M</span>
-                  </div>
-                  <span class="text-xs font-bold text-rose-700">4 เคส</span>
-                </button>
 
-                <button onclick="openModalById(23)" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-amber-50/70 hover:bg-amber-50 transition text-left">
-                  <div class="flex items-center gap-2.5">
-                    <i data-lucide="file-clock" class="w-4 h-4 text-amber-600 shrink-0"></i>
-                    <span class="text-xs font-medium text-gray-800">ติดตาม PR PO ใบสั่งงาน</span>
-                  </div>
-                  <span class="text-xs font-bold text-amber-700">7 ใบ</span>
-                </button>
 
                 <button onclick="openModalById(12)" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-purple-50/70 hover:bg-purple-50 transition text-left">
                   <div class="flex items-center gap-2.5">
@@ -405,13 +360,7 @@
                   <span class="text-xs font-bold text-purple-700">6 จุด</span>
                 </button>
 
-                <button onclick="openModalById(21)" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-sky-50/70 hover:bg-sky-50 transition text-left">
-                  <div class="flex items-center gap-2.5">
-                    <i data-lucide="edit-3" class="w-4 h-4 text-sky-700 shrink-0"></i>
-                    <span class="text-xs font-medium text-gray-800">รอแก้ไขรายงานปฏิบัติงาน รอ.</span>
-                  </div>
-                  <span class="text-xs font-bold text-sky-700">4 ฉบับ</span>
-                </button>
+
               </div>
             </div>
           </div>
@@ -452,94 +401,7 @@
             </div>
           </div>
 
-          <!-- ROW 4: VEHICLE BOOKING TABLE + SYSTEM ALERTS -->
-          <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 lg:gap-5">
-            <!-- Recent Vehicle Bookings Table -->
-            <div class="xl:col-span-2 bg-white rounded-3xl p-5 border border-purple-100/80 shadow-card overflow-hidden">
-              <div class="flex items-center justify-between mb-4">
-                <div>
-                  <h3 class="text-sm font-bold text-gray-900">ตารางคิวจองรถกระเช้า / รถส่วนกลางล่าสุด</h3>
-                  <p class="text-[11px] text-gray-500">ข้อมูลจำลองจากระบบจองยานพาหนะ ผปบ.รอ.</p>
-                </div>
-                <button onclick="switchView('vehicles')" class="text-xs font-semibold text-purple-700 hover:underline flex items-center gap-1">
-                  ดูทั้งหมด <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr class="border-b border-purple-100 text-[11px] font-semibold text-gray-500">
-                      <th class="py-2.5 px-3">เวลา / วันที่</th>
-                      <th class="py-2.5 px-3">ประเภทรถ</th>
-                      <th class="py-2.5 px-3">ทีมปฏิบัติงาน / ภารกิจ</th>
-                      <th class="py-2.5 px-3 text-right">สถานะ</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-gray-50 text-xs">
-                    <tr class="hover:bg-purple-50/40 transition cursor-pointer" onclick="openModalById(8)">
-                      <td class="py-3 px-3 font-medium text-gray-700 whitespace-nowrap">08:30 น. (วันนี้)</td>
-                      <td class="py-3 px-3 font-semibold text-purple-800 whitespace-nowrap">รถกระเช้า คันที่ 1</td>
-                      <td class="py-3 px-3 text-gray-600">ทีมแก้กระแสฯ กฟจ.รอ. • ซ่อมสายแรงสูง ถ.แจ้งสนิท</td>
-                      <td class="py-3 px-3 text-right whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">กำลังใช้งาน</span></td>
-                    </tr>
-                    <tr class="hover:bg-purple-50/40 transition cursor-pointer" onclick="openModalById(11)">
-                      <td class="py-3 px-3 font-medium text-gray-700 whitespace-nowrap">09:00 น. (วันนี้)</td>
-                      <td class="py-3 px-3 font-semibold text-sky-800 whitespace-nowrap">รถตู้ส่วนกลาง</td>
-                      <td class="py-3 px-3 text-gray-600">ผปบ.รอ. • ประชุมติดตามงาน ผปร.กวว.</td>
-                      <td class="py-3 px-3 text-right whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">อนุมัติแล้ว</span></td>
-                    </tr>
-                    <tr class="hover:bg-purple-50/40 transition cursor-pointer" onclick="openModalById(13)">
-                      <td class="py-3 px-3 font-medium text-gray-700 whitespace-nowrap">13:00 น. (วันนี้)</td>
-                      <td class="py-3 px-3 font-semibold text-orange-800 whitespace-nowrap">รถเครน / รถขุดเจาะ</td>
-                      <td class="py-3 px-3 text-gray-600">ชุดก่อสร้าง รอ.2 • ปักเสา คอร. 12 ม. ต.เหนือเมือง</td>
-                      <td class="py-3 px-3 text-right whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">รอออกปฏิบัติงาน</span></td>
-                    </tr>
-                    <tr class="hover:bg-purple-50/40 transition cursor-pointer" onclick="openModalById(11)">
-                      <td class="py-3 px-3 font-medium text-gray-700 whitespace-nowrap">พรุ่งนี้ (20 ธ.ค.)</td>
-                      <td class="py-3 px-3 font-semibold text-sky-800 whitespace-nowrap">รถสี่ประตูส่วนกลาง</td>
-                      <td class="py-3 px-3 text-gray-600">สำรวจระบบจำหน่าย • เส้นทาง ร้อยเอ็ด–ธวัชบุรี</td>
-                      <td class="py-3 px-3 text-right whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600">รออนุมัติ</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Alerts & PR/PO Tracker -->
-            <div class="bg-white rounded-3xl p-5 border border-purple-100/80 shadow-card">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="text-sm font-bold text-gray-900">แจ้งเตือน &amp; เอกสารสำคัญ</h3>
-                <i data-lucide="bell-ring" class="w-4 h-4 text-amber-500"></i>
-              </div>
-              <div class="space-y-3">
-                <div onclick="openModalById(22)" class="p-3 rounded-2xl border border-purple-100 bg-purple-50/40 hover:bg-purple-50 cursor-pointer transition">
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] font-bold text-purple-800">คุมกองเสา ผปบ.รอ</span>
-                    <span class="text-[10px] text-gray-400">วันนี้</span>
-                  </div>
-                  <p class="text-xs text-gray-600">เสา คอร. ขนาด 12 ม. คงเหลือต่ำกว่าเกณฑ์เฝ้าระวัง ควรตรวจสอบยอดเบิกจ่าย</p>
-                </div>
-
-                <div onclick="openModalById(15)" class="p-3 rounded-2xl border border-amber-100 bg-amber-50/40 hover:bg-amber-50 cursor-pointer transition">
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] font-bold text-amber-800">วัดโหลดหม้อแปลง PEA RO</span>
-                    <span class="text-[10px] text-gray-400">2 ชม.ที่แล้ว</span>
-                  </div>
-                  <p class="text-xs text-gray-600">พบหม้อแปลง 2 ลูกมีโหลดเกิน 85% เตรียมวางแผนสลับเฟส/เพิ่มขนาด</p>
-                </div>
-
-                <div onclick="openModalById(2)" class="p-3 rounded-2xl border border-emerald-100 bg-emerald-50/40 hover:bg-emerald-50 cursor-pointer transition">
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] font-bold text-emerald-800">งบกองกลาง กฟจ.รอ.</span>
-                    <span class="text-[10px] text-gray-400">เมื่อวาน</span>
-                  </div>
-                  <p class="text-xs text-gray-600">สรุปยอดเบิกจ่ายงบกองกลางประจำสัปดาห์เรียบร้อยแล้ว</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ROW 5: QUICK ACCESS BAR (ALL 23 TOPICS) -->
+          <!-- ROW 5: QUICK ACCESS BAR (ALL 10 TOPICS) -->
           <div class="bg-white rounded-3xl p-5 border border-purple-100/80 shadow-card">
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center gap-2">
@@ -547,7 +409,7 @@
                   <i data-lucide="layout-grid" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <h3 class="text-sm font-bold text-gray-900">เมนูด่วนทั้งหมด (ครบทั้ง 23 หัวข้อ ผปบ.รอ.)</h3>
+                  <h3 class="text-sm font-bold text-gray-900">เมนูด่วนทั้งหมด (ครบทั้ง 10 หัวข้อ ผปบ.รอ.)</h3>
                   <p class="text-[11px] text-gray-500">คลิกที่ปุ่มใดก็ได้เพื่อเปิดดูรายละเอียดและข้อมูลจำลอง</p>
                 </div>
               </div>
@@ -654,10 +516,14 @@
       </div>
 
       <!-- Modal Footer -->
-      <div class="px-5 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-2">
+      <div class="px-5 py-4 bg-gray-50 border-t border-gray-100 flex flex-wrap items-center justify-end gap-2">
         <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-200 transition">
           ปิดหน้าต่าง
         </button>
+        <a id="modalExtLink" href="#" target="_blank" rel="noopener" class="hidden px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span id="modalExtLabel">เปิดระบบ</span>
+        </a>
         <a id="modalSheetLink" href="#" target="_blank" rel="noopener" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
           <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
           เปิด Google Sheets
@@ -674,41 +540,26 @@
 
   <script>
     // ==============================
-    // DATA: ALL 23 ITEMS FOR ผปบ.รอ.
+    // DATA: ALL 10 ITEMS FOR ผปบ.รอ.
     // ==============================
     const menuItems = [
       { id: 1, title: 'งบทำการ ผปบ.รอ ประจำปี 2569', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'wallet', status: 'เบิกจ่ายแล้ว 78.5%', metric: 'ปีงบประมาณ 2569', desc: 'ติดตามยอดจัดสรร การเบิกจ่ายจริง และยอดคงเหลือของงบทำการแผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด ประจำปี 2569' },
-      { id: 2, title: 'งบกองกลางแผนกปฏิบัติการ กฟจ.รอ และการเบิกจ่าย', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'coins', status: 'ปกติ (อัปเดตรายสัปดาห์)', metric: 'คงเหลือ 42,500 บ.', desc: 'บันทึกรายรับ-รายจ่าย และตรวจสอบสลิปการเบิกจ่ายงบกองกลางแผนกปฏิบัติการ กฟจ.ร้อยเอ็ด' },
       { id: 3, title: 'WBS คุมงานจ้าง PM', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'briefcase', status: 'กำลังคุม 18 งาน', metric: 'ปิดงานแล้ว 11', desc: 'ควบคุมหมายเลข WBS และงบประมาณสำหรับงานจ้างบำรุงรักษาเชิงป้องกัน (Preventive Maintenance) ในพื้นที่ กฟจ.รอ.' },
       { id: 4, title: 'ปฏิทินงานดับไฟ', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'calendar-days', status: 'เดือนนี้ 14 แผนงาน', metric: 'ดำเนินการแล้ว 11', desc: 'ตารางแผนงานดับไฟเพื่อปฏิบัติงานซ่อมแซมและปรับปรุงระบบจำหน่ายของ ผปบ.รอ. กฟจ.ร้อยเอ็ด' },
       { id: 5, title: 'Dashboard สถานะงานก่อสร้าง กฟจ.รอ', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'bar-chart-3', status: 'ความก้าวหน้าเฉลี่ย 82%', metric: '24 โครงการ', desc: 'รายงานภาพรวมความคืบหน้าโครงการก่อสร้างและขยายเขตระบบจำหน่ายไฟฟ้าในพื้นที่จังหวัดร้อยเอ็ด' },
-      { id: 6, title: 'PEA O&M Smart Case Management System', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'sparkles', status: 'เคสค้าง 12 เคส', metric: 'เร่งด่วน 3 เคส', desc: 'ระบบบริหารจัดการเคสงานปฏิบัติการและบำรุงรักษาอัจฉริยะ ติดตามสถานะการแก้ไขปัญหาไฟฟ้าขัดข้องแบบเรียลไทม์' },
-      { id: 7, title: 'คุมเลขที่ผัง 2569', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'map', status: 'ออกเลขล่าสุด รอ.148', metric: 'รวม 148 ผัง', desc: 'ทะเบียนคุมการออกเลขที่ผังระบบจำหน่ายและงานออกแบบประจำปี 2569 ของ ผปบ.รอ.' },
-      { id: 8, title: 'ตารางคิวใช้งานรถกระเช้า', category: 'vehicles', catLabel: 'ยานพาหนะ & เครื่องมือ', icon: 'truck', status: 'วันนี้จอง 4 คิว', metric: 'ว่าง 1 คัน', desc: 'ตรวจสอบตารางคิวและลงทะเบียนขอใช้รถกระเช้าสำหรับงานแก้กระแสไฟฟ้าขัดข้องและงานซ่อมแซม' },
+      { id: 7, title: 'คุมเลขที่ผัง 2570', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'map', status: 'ออกเลขล่าสุด รอ.148', metric: 'รวม 148 ผัง', desc: 'ทะเบียนคุมการออกเลขที่ผังระบบจำหน่ายและงานออกแบบประจำปี 2570 ของ ผปบ.รอ.' },
       { id: 9, title: 'แผนงานแต่ละทีม ผปบ.', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'users', status: 'อัปเดตประจำวัน', metric: '5 ทีมปฏิบัติงาน', desc: 'สรุปภารกิจประจำวันและพื้นที่รับผิดชอบของทีมช่างแต่ละชุดในสังกัดแผนกปฏิบัติการและบำรุงรักษา กฟจ.รอ.' },
-      { id: 10, title: 'ขอรับการจัดสรรงบประมาณโครงการต่างๆ ของ ผปร.กวว.', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'landmark', status: 'รออนุมัติ 2 โครงการ', metric: 'อนุมัติแล้ว 5', desc: 'เอกสารและแบบฟอร์มขอรับการจัดสรรงบประมาณโครงการต่างๆ ส่งให้ ผปร.กวว. พิจารณา' },
-      { id: 11, title: 'จองคิวการใช้รถ ส่วนกลาง (รถสี่ประตู/รถตู้)', category: 'vehicles', catLabel: 'ยานพาหนะ & เครื่องมือ', icon: 'car', status: 'วันนี้จอง 2 คิว', metric: 'พร้อมใช้งาน 3 คัน', desc: 'ระบบจองคิวรถยนต์ส่วนกลาง (รถกระบะสี่ประตู และรถตู้) สำหรับการเดินทางไปราชการและสำรวจหน้างาน' },
       { id: 12, title: 'สถานะงานละเมิดพาดสายสื่อสาร', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'cable', status: 'ค้างดำเนินการ 9 จุด', metric: 'แก้ไขแล้ว 21 จุด', desc: 'ติดตามความคืบหน้าการแจ้งเตือนและรื้อถอนสายสื่อสารที่พาดละเมิดบนเสาไฟฟ้าของ กฟภ.' },
-      { id: 13, title: 'จองวันใช้ รถเครน, รถขุดเจาะ, รถแฟลต', category: 'vehicles', catLabel: 'ยานพาหนะ & เครื่องมือ', icon: 'construction', status: 'คิวสัปดาห์นี้ 6 วัน', metric: 'ว่างวันศุกร์', desc: 'ตารางจองวันใช้งานเครื่องจักรกลหนัก ได้แก่ รถเครน รถขุดเจาะ และรถแฟลต สำหรับงานปักเสาและติดตั้งอุปกรณ์' },
       { id: 14, title: 'รายงานผลการสำรวจระบบจำหน่าย', category: 'reports', catLabel: 'รายงาน & เอกสาร', icon: 'clipboard-list', status: 'ส่งแล้ว 92%', metric: '18 สายป้อน', desc: 'รวบรวมผลการสำรวจจุดเสี่ยง ต้นไม้ใกล้แนวสาย และอุปกรณ์ชำรุดในระบบจำหน่าย กฟจ.ร้อยเอ็ด' },
-      { id: 15, title: 'วัดโหลดหม้อแปลง PEA RO', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'activity', status: 'เฝ้าระวัง 2 ลูก', metric: 'วัดแล้ว 164 ลูก', desc: 'บันทึกและวิเคราะห์ค่ากระแสโหลดหม้อแปลงจำหน่ายในพื้นที่ กฟจ.ร้อยเอ็ด เพื่อป้องกันหม้อแปลงชำรุด' },
-      { id: 16, title: 'สร้าง QR Easy', category: 'tools', catLabel: 'คู่มือ & QR Easy', icon: 'qr-code', status: 'พร้อมใช้งาน', metric: 'PEA QR Easy', desc: 'เครื่องมือสร้าง QR Code สำหรับติดอุปกรณ์ หน้างาน หรือแชร์ลิงก์แบบฟอร์มของ กฟภ. ได้อย่างสะดวกรวดเร็ว' },
-      { id: 17, title: 'คำนวณงบ WBS', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'calculator', status: 'พร้อมใช้งาน', metric: 'สูตรมาตรฐาน 2569', desc: 'ตารางช่วยคำนวณประมาณการค่าใช้จ่าย ค่าแรง และพัสดุสำหรับเปิดหมายเลข WBS' },
-      { id: 18, title: 'งบ WMS', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'database', status: 'อัปเดตล่าสุด ธ.ค.', metric: 'คงเหลือ 21.5%', desc: 'ติดตามงบประมาณและการปิดงานในระบบ WMS (Work Management System) ของแผนก ผปบ.รอ.' },
       { id: 19, title: 'ตารางแผนงาน ผปบ.', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'table', status: 'ประจำเดือน ธ.ค. 69', metric: '32 กิจกรรม', desc: 'ตารางแผนงานรวมรายสัปดาห์และรายเดือนของแผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด' },
-      { id: 20, title: 'รายงานการปฏิบัติงาน รอ.', category: 'reports', catLabel: 'รายงาน & เอกสาร', icon: 'file-text', status: 'บันทึกแล้ว 142 รายการ', metric: 'ประจำปี 2569', desc: 'แบบฟอร์มและฐานข้อมูลรายงานผลการปฏิบัติงานประจำวันของเจ้าหน้าที่ ผปบ.รอ.' },
-      { id: 21, title: 'รายละเอียดรายงานการปฏิบัติงาน รอ. (แก้ไขเพิ่มเติม)', category: 'reports', catLabel: 'รายงาน & เอกสาร', icon: 'edit-3', status: 'รอตรวจสอบ 4 ฉบับ', metric: 'แก้ไขได้ทันที', desc: 'พื้นที่สำหรับตรวจสอบ แก้ไข และเพิ่มเติมรายละเอียดของรายงานการปฏิบัติงาน รอ. ที่ส่งเข้ามาแล้ว' },
-      { id: 22, title: 'คุมกองเสา ผปบ.รอ', category: 'reports', catLabel: 'รายงาน & เอกสาร', icon: 'layers', status: 'เฝ้าระวังเสา 12 ม.', metric: 'สต็อก 4 กอง', desc: 'บัญชีคุมยอดรับ-จ่ายและคงเหลือของเสาไฟฟ้า คอร. ในกองเสา ผปบ.รอ. กฟจ.ร้อยเอ็ด' },
-      { id: 23, title: 'เลขที่การติดตาม PR PO จากใบสั่งงาน', category: 'reports', catLabel: 'รายงาน & เอกสาร', icon: 'file-search', status: 'ติดตามอยู่ 7 ใบ', metric: 'ออก PO แล้ว 19', desc: 'ตรวจสอบสถานะการออกเลขที่ PR และ PO จากใบสั่งงาน เพื่อเร่งรัดกระบวนการจัดซื้อจัดจ้าง' },
+      { id: 24, title: 'งาน ผชฟ เขียนคำร้อง', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'file-pen-line', status: 'ดูรายการในชีต', metric: 'คำร้อง ผชฟ', desc: 'บันทึกและติดตามคำร้องที่ ผชฟ เขียนรับเรื่อง ตั้งแต่รับคำร้องจนดำเนินการเสร็จ' },
     ];
 
     const categoryMeta = {
-      budget: { title: 'งบประมาณ & WBS', desc: 'รวมเครื่องมือติดตามงบทำการ งบกองกลาง คำนวณงบ WBS และ WMS ของ ผปบ.รอ. กฟจ.ร้อยเอ็ด' },
-      operations: { title: 'แผนงาน & ปฏิบัติการ', desc: 'ปฏิทินงานดับไฟ PEA O&M Smart Case แผนงานแต่ละทีม คุมเลขที่ผัง และวัดโหลดหม้อแปลง' },
-      vehicles: { title: 'ยานพาหนะ & เครื่องมือ', desc: 'ระบบจองคิวรถกระเช้า รถส่วนกลาง รถเครน รถขุดเจาะ และรถแฟลต' },
-      reports: { title: 'รายงาน & เอกสาร', desc: 'รายงานผลการสำรวจ รายงานปฏิบัติงาน รอ. คุมกองเสา และการติดตาม PR/PO' },
-      tools: { title: 'คู่มือ & QR Easy', desc: 'เครื่องมือเสริมและระบบสร้าง QR Easy สำหรับเจ้าหน้าที่ กฟจ.ร้อยเอ็ด' },
-      all: { title: 'รวมเมนูทั้งหมด (23 หัวข้อ)', desc: 'แสดงทุกระบบและลิงก์งานของแผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด' }
+      budget: { title: 'งบประมาณ & WBS', desc: 'ติดตามงบทำการและ WBS คุมงานจ้าง PM ของ ผปบ.รอ. กฟจ.ร้อยเอ็ด' },
+      operations: { title: 'แผนงาน & ปฏิบัติการ', desc: 'ปฏิทินงานดับไฟ สถานะงานก่อสร้าง แผนงานแต่ละทีม คุมเลขที่ผัง งานละเมิดพาดสายสื่อสาร และงานคำร้อง ผชฟ' },
+      reports: { title: 'รายงาน & เอกสาร', desc: 'รายงานผลการสำรวจระบบจำหน่าย' },
+      all: { title: 'รวมเมนูทั้งหมด (10 หัวข้อ)', desc: 'แสดงทุกระบบและลิงก์งานของแผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด' }
     };
 
     // ==============================
@@ -794,7 +645,7 @@
     });
 
     // ==============================
-    // QUICK ACCESS BAR (ALL 23)
+    // QUICK ACCESS BAR (ALL 10)
     // ==============================
     function renderQuickAccessBar() {
       const container = document.getElementById('quickMenuAllContainer');
@@ -890,6 +741,9 @@
       document.getElementById('modalTitle').textContent = item.title;
       document.getElementById('modalDesc').textContent = item.desc;
       modalTopic = id;
+      const xl = document.getElementById('modalExtLink'), xi = EXT_LINKS[id];
+      if (xi && /^https:\/\//.test(xi.url)) { xl.href = xi.url; document.getElementById('modalExtLabel').textContent = xi.label; xl.classList.remove('hidden'); xl.classList.add('flex'); }
+      else { xl.href = '#'; xl.classList.add('hidden'); xl.classList.remove('flex'); }
       const sl = document.getElementById('modalSheetLink');
       if (SHEET_IDS[id]) { sl.href = sheetEditUrl(id); sl.classList.remove('hidden'); } else { sl.href = '#'; sl.classList.add('hidden'); }
 
@@ -1074,20 +928,18 @@
     // ชีตแต่ละใบต้องแชร์เป็น "ทุกคนที่มีลิงก์ ดูได้" (หรือ เผยแพร่ไปยังเว็บ)
     // ถ้าใช้ลิงก์ "เผยแพร่ไปยังเว็บ" (…/pub?output=csv) ให้วางไว้ใน PUB_CSV ตามเลขหัวข้อ
     const SHEET_IDS = {
-      1: '19Dfb3fDZNbs1pBi_1zF4sx-emWbdJ30mGxfGXdwGaYY', 2: '1Z8DvpyVT0TZUAad-gd-MJ77aood8IreOknXQaYzgfXQ',
+      1: '19Dfb3fDZNbs1pBi_1zF4sx-emWbdJ30mGxfGXdwGaYY',
       3: '1MFDAahqPjtzFoi_EBv6VdHppRtjZcJX0O2W09ZmkzcI', 4: '1nZzWf67E7eHOO3_61Z7OtRk6DfgLJzp4AUKgXp4C_bE',
-      5: '1WqqozfX9_w8OOyQgwEp2LdhxghwfkEAXfqet7HWwFDk', 6: '1mP9sYouF2zhc79y0c419QsKkPrXkeLLojAsWHfbpUmI',
-      7: '1Pzi4Zq_XWoXp_zxIJii8m0o1EsolNGcrRZ7E5S7b_hQ', 8: '1E_qf-Rj_yJs9R0I4XN0jEYUWS2cxv5UuKt-sfGsCvzs',
-      9: '1N84ehv-LpL84QOcfCZx7wpUxFsNCiB9UEHTU5_L1Q_M', 10: '1-8gdGeUyXompFFeVWUHVlI0H6NQue_r3AHU0VvQGe70',
-      11: '1k7gUam8q4_oPcKHmN56L_J-Y3KmGlvpP-F0y_pt5_Ps', 12: '1FQ69eMeQtA876Ow6ihCa1nE0-93gPIElBMjgXVicLf0',
-      13: '18YWL_h5jDHyQ5QimLwjHJYnpI8_PbDR1h05VnkUR7LU', 14: '1bAwJDlOQFK9iC000whcE065Tce4MZYCQQoScfafRDpA',
-      15: '1TqGm3diD2A8atiSb2xfKOSGUddlPewvKcq61vGSr3Ss', 16: '1aRVdbbR6EgdEdkFJIBvKm8ajnKOrxDinakjw4Aitjuo',
-      17: '1PTpYQ0OVQMon4aCrTWKOhlWIqAYQhC7iBJQ6qz0uJYg', 18: '16PJMxrbshlBxACH3W282IBgcj3iHHQ5UfvPwlJt_7Ag',
-      19: '1q8vJDQw-vOSVISKFMUsDHUq_rF80P62tUIIEXuRrGZA', 20: '1Sx-RaSj7XZy44UGhY4jfr2LjY48355Q9cklQTvJVeTw',
-      21: '1DmK2WBKcFm--5Yz08Jp5CoPkR2Ox1bpugfm_XgAgoMA', 22: '1ObXWtKAX-Eu9xry6etSJPieBM-dluvQTu7n4ZuenB6s',
-      23: '1WsBcMDv69BgxmP61B7R2XS43Z1HRei1SK1d78oER4vA'
+      5: '1WqqozfX9_w8OOyQgwEp2LdhxghwfkEAXfqet7HWwFDk',
+      7: '1Pzi4Zq_XWoXp_zxIJii8m0o1EsolNGcrRZ7E5S7b_hQ',
+      9: '1N84ehv-LpL84QOcfCZx7wpUxFsNCiB9UEHTU5_L1Q_M', 12: '1FQ69eMeQtA876Ow6ihCa1nE0-93gPIElBMjgXVicLf0', 14: '1bAwJDlOQFK9iC000whcE065Tce4MZYCQQoScfafRDpA',
+      19: '1q8vJDQw-vOSVISKFMUsDHUq_rF80P62tUIIEXuRrGZA', 24: '12JMacn1vmA-ZR9Ibf2J4vqaSarOxdxoM6fYdT98uEgc'
     };
-    const PUB_CSV = {}; // ตัวอย่าง: 15: 'https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv'
+    const PUB_CSV = {};
+    // ลิงก์ระบบภายนอกของแต่ละหัวข้อ (ผู้ใช้ล็อกอินเองที่เว็บนั้น)
+    const EXT_LINKS = {
+      5: { label: 'เปิดระบบ WBS Tracking', url: 'https://wbs-tracking.web.app/' }
+    }; // ตัวอย่าง: 15: 'https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv'
     let repoInit = false, repoData = [];
     const $r = id => document.getElementById(id);
     const sheetCsvUrl = n => PUB_CSV[n] || ('https://docs.google.com/spreadsheets/d/' + SHEET_IDS[n] + '/gviz/tq?tqx=out:csv');
@@ -1191,14 +1043,7 @@
         const done = rows.filter(r => /เสร็จ|ดำเนินการแล้ว/.test(r[cS] || '')).length;
         setK('k2v', rows.length + ' งาน'); setK('k2s', 'ดำเนินการแล้ว ' + done + ' งาน');
       } catch (e) { kFail(2); }
-      // 3) เคสค้าง Smart Case: แถวที่ยังไม่มีวันที่ปิดงาน (ชีต 06)
-      try {
-        const { rows, col } = await sheetRows(6);
-        const cC = col('วันที่ปิดงาน'); if (cC < 0) throw new Error('cols');
-        const open = rows.filter(r => !(r[cC] || '').trim()).length;
-        setK('k3v', open + ' เคส'); setK('k3s', 'ยังไม่ปิดงาน จากทั้งหมด ' + rows.length + ' เคส');
-      } catch (e) { kFail(3); }
-      // 4) เลขที่ผัง: จำนวนผังและเลขล่าสุด (ชีต 07)
+      // 3) เลขที่ผัง: จำนวนผังและเลขล่าสุด (ชีต 07)
       try {
         const { rows, col } = await sheetRows(7);
         const cN = col('เลขที่ผัง'); if (cN < 0) throw new Error('cols');
