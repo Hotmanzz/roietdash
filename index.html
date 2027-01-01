@@ -1018,8 +1018,10 @@
         url: 'https://script.google.com/macros/s/AKfycbywkYzrBUZIQFvi4oYIewy1YBBj97rHcP4JYw_ev6ZKTJnDXQlyfY_b8ZlbtjOMRdJymw/exec',
         sheetUrl: 'https://docs.google.com/spreadsheets/d/1HPMbkRCumyxQnKzisZGYjcuD80NEbGKZ4C8h-QNVFmE/edit',
         tabs: [
+          { sheet: '2570', label: 'ปี 2570', numberCol: 'หมายเลขผัง', blankHeader: 'ชื่องาน', firstNumber: 'QD06-015/700001' },
+          { sheet: 'เลขที่ออก ผปบ. 2570', label: 'เลขที่ออก ผปบ. 2570', numberCol: 'อนุมัติ ฉ.2 รอ.(ปบ.)', firstNumber: '1' },
           { sheet: '2569', label: 'ปี 2569', numberCol: 'หมายเลขผัง', blankHeader: 'ชื่องาน' },
-          { sheet: 'เลขที่ออก ผปบ.', label: 'เลขที่ออก ผปบ.', numberCol: 'อนุมัติ ฉ.2 รอ.(ปบ.)' }
+          { sheet: 'เลขที่ออก ผปบ.', label: 'เลขที่ออก ผปบ. (ถึง 2569)', numberCol: 'อนุมัติ ฉ.2 รอ.(ปบ.)' }
         ]
       }
     };
@@ -1295,8 +1297,8 @@
     let tpEditRow = null;
     function nextNumberFor(colIdx) {
       let best = null;
-      tpRows.forEach(r => { const m = /^(.*?)(\d+)\s*$/.exec(r[colIdx] || ''); if (m && (!best || Number(m[2]) > Number(best[2]))) best = m; });
-      if (!best) return '';
+      tpRows.forEach(r => { const m = /^([A-Za-z0-9\-]*\/?)(\d+)\s*$/.exec((r[colIdx] || '').trim()); if (m && (!best || Number(m[2]) > Number(best[2]))) best = m; });
+      if (!best) return (tpTab && tpTab.firstNumber) || '';
       return best[1] + String(Number(best[2]) + 1).padStart(best[2].length, '0');
     }
     function requestNextNumber() {
