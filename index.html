@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Dashboard ผปบ.รอ | แผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด</title>
-  <meta name="claude:search" content="Operations and maintenance dashboard for the Roi Et provincial electricity office (PEA), fiscal year 2569. Shows budget and WBS usage, a per-topic data repository with CSV import, outage schedules and reports with KPI cards and charts, plus a searchable menu of 11 tools. Purple and amber theme, Thai language." />
+  <meta name="claude:search" content="Operations and maintenance dashboard for the Roi Et provincial electricity office (PEA), fiscal year 2569. Shows budget and WBS usage, a per-topic data repository with CSV import, outage schedules and reports with KPI cards and charts, plus a searchable menu of 12 tools. Purple and amber theme, Thai language." />
 
   <!-- Google Fonts: Prompt & Sarabun -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,7 +137,7 @@
         <button data-view="budget" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
           <i data-lucide="wallet" class="w-4 h-4 text-purple-600"></i>
           <span>งบประมาณ &amp; WBS</span>
-          <span class="ml-auto text-[11px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-semibold">4</span>
+          <span class="ml-auto text-[11px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-semibold">5</span>
         </button>
 
         <button data-view="operations" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
@@ -156,7 +156,7 @@
         <button data-view="repo" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
           <i data-lucide="database" class="w-4 h-4 text-purple-600"></i>
           <span>คลังข้อมูล</span>
-          <span class="ml-auto text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">11</span>
+          <span class="ml-auto text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">12</span>
         </button>
 
 
@@ -224,7 +224,7 @@
 
           <button onclick="openAllLinksView()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-purple-100 text-purple-800 text-xs font-semibold hover:bg-purple-200 transition">
             <i data-lucide="grid" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">ทั้งหมด 11 หัวข้อ</span>
+            <span class="hidden sm:inline">ทั้งหมด 12 หัวข้อ</span>
           </button>
         </div>
       </header>
@@ -352,7 +352,7 @@
             </div>
           </div>
 
-          <!-- ROW 5: QUICK ACCESS BAR (ALL 11 TOPICS) -->
+          <!-- ROW 5: QUICK ACCESS BAR (ALL 12 TOPICS) -->
           <div class="bg-white rounded-3xl p-5 border border-purple-100/80 shadow-card">
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center gap-2">
@@ -360,7 +360,7 @@
                   <i data-lucide="layout-grid" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <h3 class="text-sm font-bold text-gray-900">เมนูด่วนทั้งหมด (ครบทั้ง 11 หัวข้อ ผปบ.รอ.)</h3>
+                  <h3 class="text-sm font-bold text-gray-900">เมนูด่วนทั้งหมด (ครบทั้ง 12 หัวข้อ ผปบ.รอ.)</h3>
                   <p class="text-[11px] text-gray-500">คลิกที่ปุ่มใดก็ได้เพื่อเปิดดูรายละเอียดและข้อมูลจำลอง</p>
                 </div>
               </div>
@@ -538,6 +538,67 @@
     </main>
   </div>
 
+
+  <!-- BUDGET WBS PAGE (ตัดงบโครงข่าย) -->
+  <div id="bwPage" class="fixed inset-0 z-[60] hidden flex-col bg-[#f6f4fb] overflow-hidden">
+    <header class="shrink-0 bg-gradient-to-r from-purple-800 via-purple-700 to-amber-500 text-white px-4 lg:px-6 py-3 flex flex-wrap items-center gap-3">
+      <button onclick="closeTopicPage()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition" title="กลับ"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+      <div class="min-w-0 flex-1">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-white/80">งบประมาณ &amp; WBS</p>
+        <h2 class="text-base lg:text-lg font-bold leading-snug truncate">งบ WBS (ตัดงบโครงข่าย)</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="bwLoad()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>รีเฟรช</button>
+        <a id="bwSheet" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-xs font-semibold flex items-center gap-1.5"><i data-lucide="sheet" class="w-3.5 h-3.5"></i>Google Sheets</a>
+        <button onclick="setPin('');bwLoad()" class="px-3 py-2 rounded-xl bg-white text-purple-800 hover:bg-purple-50 text-xs font-bold">ออกจากระบบ</button>
+      </div>
+    </header>
+    <main class="flex-1 overflow-y-auto p-4 lg:p-6 space-y-4">
+      <div id="bwPinBox" class="hidden bg-white rounded-2xl border border-purple-100/80 shadow-card p-5 max-w-md">
+        <p class="text-sm font-bold text-gray-900">ใส่รหัสเพื่อดูและแก้ไขงบ WBS</p>
+        <form onsubmit="event.preventDefault();setPin(document.getElementById('bwPinInput').value.trim());bwLoad();" class="mt-3 flex gap-2">
+          <input id="bwPinInput" type="password" inputmode="numeric" autocomplete="off" class="flex-1 border border-purple-200 rounded-lg px-3 py-2 text-sm" placeholder="รหัส PIN">
+          <button class="px-4 py-2 rounded-lg bg-purple-700 text-white text-xs font-semibold">เข้าสู่ระบบ</button>
+        </form>
+      </div>
+      <div id="bwBody" class="hidden space-y-4">
+        <div id="bwCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div class="bg-white rounded-2xl border border-purple-100/80 shadow-card p-3 flex flex-wrap items-center gap-2">
+          <input id="bwSearch" oninput="bwRender()" placeholder="ค้นหาเลข WBS / ชื่องาน / โครงข่าย" class="flex-1 min-w-[12rem] border border-purple-200 rounded-lg px-3 py-2 text-xs">
+          <button onclick="bwOpenNet(null)" class="px-3 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold">+ เพิ่ม WBS / โครงข่าย</button>
+          <button onclick="bwOpenCut(null)" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-purple-950 text-xs font-bold">✂ ตัดงบ</button>
+        </div>
+        <p id="bwMsg" class="text-xs text-gray-500"></p>
+        <div id="bwList" class="space-y-3"></div>
+        <div class="bg-white rounded-2xl border border-purple-100/80 shadow-card overflow-hidden">
+          <div class="px-4 py-3 border-b border-purple-50 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-gray-900">ประวัติการตัดงบ</h3>
+            <select id="bwHistWbs" onchange="bwRenderHistory()" class="border border-purple-200 rounded-lg px-2.5 py-1.5 text-xs bg-white"></select>
+          </div>
+          <div class="overflow-auto max-h-[60vh]"><table class="w-full text-xs"><thead class="sticky top-0 bg-purple-50 text-gray-600"><tr>
+            <th class="py-2 px-3 text-left">วันที่</th><th class="py-2 px-3 text-left">WBS</th><th class="py-2 px-3 text-left">โครงข่าย</th><th class="py-2 px-3 text-right">จำนวนเงิน</th><th class="py-2 px-3 text-left">รายการ</th><th class="py-2 px-3 text-left">เลขที่เอกสาร</th><th class="py-2 px-3"></th>
+          </tr></thead><tbody id="bwHist"></tbody></table></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- BUDGET WBS FORM -->
+  <div id="bwForm" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 modal-backdrop" onclick="if(event.target.id==='bwForm')bwCloseForm()">
+    <div class="bg-white rounded-3xl shadow-2xl border border-purple-100 max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-purple-800 to-purple-600 text-white flex items-center justify-between">
+        <h3 id="bwFormTitle" class="text-sm font-bold"></h3>
+        <button onclick="bwCloseForm()" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs">ปิด</button>
+      </div>
+      <div id="bwFormBody" class="p-5 space-y-3 overflow-y-auto"></div>
+      <div class="px-5 py-3 bg-gray-50 border-t border-gray-100 flex flex-wrap items-center justify-end gap-2">
+        <span id="bwFormMsg" class="mr-auto text-xs text-gray-500"></span>
+        <button onclick="bwCloseForm()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-200">ยกเลิก</button>
+        <button id="bwFormSave" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold">บันทึกลงชีต</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ATTACHMENTS PANEL (WBS) -->
   <div id="atPanel" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 modal-backdrop" onclick="if(event.target.id==='atPanel')closeAttach()">
     <div class="bg-white rounded-3xl shadow-2xl border border-purple-100 max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden">
@@ -591,13 +652,14 @@
 
   <script>
     // ==============================
-    // DATA: ALL 11 ITEMS FOR ผปบ.รอ.
+    // DATA: ALL 12 ITEMS FOR ผปบ.รอ.
     // ==============================
     const menuItems = [
       { id: 1, title: 'งบทำการ ผปบ.รอ ประจำปี 2569', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'wallet', status: 'เบิกจ่ายแล้ว 78.5%', metric: 'ปีงบประมาณ 2569', desc: 'ติดตามยอดจัดสรร การเบิกจ่ายจริง และยอดคงเหลือของงบทำการแผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด ประจำปี 2569' },
       { id: 3, title: 'WBS คุมงานจ้าง PM', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'briefcase', status: 'กำลังคุม 18 งาน', metric: 'ปิดงานแล้ว 11', desc: 'ควบคุมหมายเลข WBS และงบประมาณสำหรับงานจ้างบำรุงรักษาเชิงป้องกัน (Preventive Maintenance) ในพื้นที่ กฟจ.รอ.' },
       { id: 5, title: 'งานปรับปรุงระบบจำหน่ายและงานย้ายแนว', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'bar-chart-3', status: 'ดูรายการในชีต', metric: 'งาน WBS', desc: 'ติดตามงาน WBS งานปรับปรุงระบบจำหน่ายและงานย้ายแนว ยอด Plan / Actual และ % เบิกจ่ายของแต่ละงาน พร้อมผังงานและเอกสาร' },
       { id: 25, title: 'งบอุปกรณ์เสื่อมสภาพ', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'wrench', status: 'ดูรายการในชีต', metric: 'งบอุปกรณ์เสื่อมสภาพ', desc: 'ติดตามงาน WBS งบเปลี่ยนอุปกรณ์เสื่อมสภาพ ยอด Plan / Actual และ % เบิกจ่ายของแต่ละงาน พร้อมผังงานและเอกสาร' },
+      { id: 26, title: 'งบ WBS (ตัดงบโครงข่าย)', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'scissors', status: 'กรอกและตัดงบได้ในแดชบอร์ด', metric: 'งบ WBS', desc: 'บันทึกเลข WBS และโครงข่าย พร้อมเงินเริ่มแรก ตัดงบเป็นรอบๆ และดูยอดคงเหลือของแต่ละโครงข่าย' },
       { id: 4, title: 'ปฏิทินงานดับไฟ', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'calendar-days', status: 'เดือนนี้ 14 แผนงาน', metric: 'ดำเนินการแล้ว 11', desc: 'ตารางแผนงานดับไฟเพื่อปฏิบัติงานซ่อมแซมและปรับปรุงระบบจำหน่ายของ ผปบ.รอ. กฟจ.ร้อยเอ็ด' },
       { id: 7, title: 'คุมเลขที่ผัง 2570', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'map', status: 'ออกเลขล่าสุด รอ.148', metric: 'รวม 148 ผัง', desc: 'ทะเบียนคุมการออกเลขที่ผังระบบจำหน่ายและงานออกแบบประจำปี 2570 ของ ผปบ.รอ.' },
       { id: 9, title: 'แผนงานแต่ละทีม ผปบ.', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'users', status: 'อัปเดตประจำวัน', metric: '5 ทีมปฏิบัติงาน', desc: 'สรุปภารกิจประจำวันและพื้นที่รับผิดชอบของทีมช่างแต่ละชุดในสังกัดแผนกปฏิบัติการและบำรุงรักษา กฟจ.รอ.' },
@@ -608,10 +670,10 @@
     ];
 
     const categoryMeta = {
-      budget: { title: 'งบประมาณ & WBS', desc: 'ติดตามงบทำการ WBS คุมงานจ้าง PM งานปรับปรุงระบบจำหน่ายและงานย้ายแนว และงบอุปกรณ์เสื่อมสภาพ ของ ผปบ.รอ. กฟจ.ร้อยเอ็ด' },
+      budget: { title: 'งบประมาณ & WBS', desc: 'ติดตามงบทำการ WBS คุมงานจ้าง PM งานปรับปรุงระบบจำหน่ายและงานย้ายแนว งบอุปกรณ์เสื่อมสภาพ และการตัดงบ WBS รายโครงข่าย ของ ผปบ.รอ. กฟจ.ร้อยเอ็ด' },
       operations: { title: 'แผนงาน & ปฏิบัติการ', desc: 'ปฏิทินงานดับไฟ แผนงานแต่ละทีม คุมเลขที่ผัง งานละเมิดพาดสายสื่อสาร และงานคำร้อง ผชฟ' },
       reports: { title: 'รายงาน & เอกสาร', desc: 'รายงานผลการสำรวจระบบจำหน่าย' },
-      all: { title: 'รวมเมนูทั้งหมด (11 หัวข้อ)', desc: 'แสดงทุกระบบและลิงก์งานของแผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด' }
+      all: { title: 'รวมเมนูทั้งหมด (12 หัวข้อ)', desc: 'แสดงทุกระบบและลิงก์งานของแผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด' }
     };
 
     // ==============================
@@ -697,7 +759,7 @@
     });
 
     // ==============================
-    // QUICK ACCESS BAR (ALL 11)
+    // QUICK ACCESS BAR (ALL 12)
     // ==============================
     function renderQuickAccessBar() {
       const container = document.getElementById('quickMenuAllContainer');
@@ -925,6 +987,8 @@
     };
     // ไฟล์แนบ (ผังงาน/เอกสาร) ของงาน WBS ในหัวข้อ #5 ใช้ Apps Script ตัวเดียวกับหัวข้อ #7
     const WBS_ATTACH = { topics: [5, 25], url: DATA_API[7].url, wbsCol: 'WBS' };
+    // งบ WBS: โครงข่ายและรายการตัดงบ เก็บในชีตคุมเลขที่ผังผ่าน Apps Script ตัวเดียวกัน
+    const BUDGET_WBS = { topic: 26, url: DATA_API[7].url, net: 'งบ WBS - โครงข่าย', cut: 'งบ WBS - รายการตัด' };
     const PIN_KEY = 'roietdash_pin';
     const getPin = () => { try { return localStorage.getItem(PIN_KEY) || ''; } catch (e) { return ''; } };
     const setPin = v => { try { v ? localStorage.setItem(PIN_KEY, v) : localStorage.removeItem(PIN_KEY); } catch (e) {} };
@@ -1092,6 +1156,12 @@
     function openTopicPage(id) {
       const item = menuItems.find(x => x.id === id);
       if (!item) return;
+      if (id === BUDGET_WBS.topic) {
+        tpId = id;
+        try { if (location.hash !== '#t' + id) history.pushState({ tp: id }, '', '#t' + id); } catch (e) {}
+        openBudgetPage();
+        return;
+      }
       tpId = id; tpF = { q: '', sel: {}, multi: {}, chip: '' }; tpSort = { i: -1, dir: 1 }; tpLimit = 200;
       tpApi = apiFor(id); tpTab = tpApi ? tpApi.tabs[0] : null;
       tpEl('tpCat').textContent = item.catLabel;
@@ -1110,6 +1180,7 @@
     }
     function closeTopicPage(fromPop) {
       const pg = tpEl('topicPage'); pg.classList.add('hidden'); pg.classList.remove('flex');
+      const bp = document.getElementById('bwPage'); bp.classList.add('hidden'); bp.classList.remove('flex');
       document.body.style.overflow = '';
       tpId = null;
       if (!fromPop) { try { if (/^#t\d+$/.test(location.hash)) history.back(); } catch (e) {} }
@@ -1337,6 +1408,250 @@
         if (/รหัส/.test(e.message)) { setPin(''); tpEl('atPinRow').classList.remove('hidden'); }
         msg.textContent = 'อัปโหลดไม่สำเร็จ: ' + e.message;
       } finally { btn.disabled = false; btn.classList.remove('opacity-60'); }
+    }
+
+
+    // ==============================
+    // งบ WBS: โครงข่าย + ตัดงบเป็นรอบ (อ่าน/เขียนผ่าน Apps Script)
+    // ==============================
+    let bwNet = null, bwCut = null, bwSeq = 0;
+    const bwE = id => document.getElementById(id);
+    const bwKey = (w, n) => String(w).trim() + '|' + String(n).trim();
+    function bwTable(j) {
+      const h = j.headers.map(x => String(x).trim());
+      const rows = j.rows.map(o => { const a = o.v.map(v => String(v)); a._row = o.r; a._orig = a.slice(); return a; });
+      return { h, rows, c: name => h.indexOf(name) };
+    }
+    function bwFmtDate(v) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v).trim());
+      return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }) : String(v);
+    }
+    function bwTodayIso() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function openBudgetPage() {
+      const pg = bwE('bwPage'); pg.classList.remove('hidden'); pg.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      const sh = bwE('bwSheet'); if (/^https:\/\//.test(DATA_API[7].sheetUrl || '')) sh.href = DATA_API[7].sheetUrl;
+      lucide.createIcons();
+      bwLoad();
+    }
+    async function bwLoad() {
+      const seq = ++bwSeq, pin = getPin();
+      if (!pin) { bwE('bwPinBox').classList.remove('hidden'); bwE('bwBody').classList.add('hidden'); setTimeout(() => { const i = bwE('bwPinInput'); i.value = ''; i.focus(); }, 50); return; }
+      bwE('bwPinBox').classList.add('hidden'); bwE('bwBody').classList.remove('hidden');
+      bwE('bwMsg').textContent = 'กำลังโหลด…';
+      try {
+        const api = { url: BUDGET_WBS.url };
+        const [a, b] = await Promise.all([apiList(api, BUDGET_WBS.net, pin), apiList(api, BUDGET_WBS.cut, pin)]);
+        if (seq !== bwSeq) return;
+        bwNet = bwTable(a); bwCut = bwTable(b);
+        bwE('bwMsg').textContent = 'โหลดเมื่อ ' + new Date().toLocaleString('th-TH');
+        bwRender();
+      } catch (e) {
+        if (seq !== bwSeq) return;
+        if (/รหัส/.test(e.message)) { setPin(''); bwE('bwPinBox').classList.remove('hidden'); bwE('bwBody').classList.add('hidden'); }
+        bwE('bwMsg').textContent = 'โหลดไม่สำเร็จ: ' + e.message;
+      }
+    }
+    // รวมยอด: คืน [{wbs, name, nets:[{row, net, detail, init, cut, left}], init, cut, left}]
+    function bwModel() {
+      const N = bwNet, C = bwCut;
+      const cutSum = {};
+      C.rows.forEach(r => { const k = bwKey(r[C.c('WBS')], r[C.c('โครงข่าย')]); cutSum[k] = (cutSum[k] || 0) + num(r[C.c('จำนวนเงิน')]); });
+      const by = {};
+      N.rows.forEach(r => {
+        const w = (r[N.c('WBS')] || '').trim(); if (!w) return;
+        const net = (r[N.c('โครงข่าย')] || '').trim();
+        const g = by[w] = by[w] || { wbs: w, name: '', nets: [], init: 0, cut: 0, left: 0 };
+        if (!g.name) g.name = (r[N.c('ชื่องาน WBS')] || '').trim();
+        const init = num(r[N.c('เงินเริ่มแรก')]), cut = cutSum[bwKey(w, net)] || 0;
+        g.nets.push({ row: r, net, detail: (r[N.c('รายละเอียดโครงข่าย')] || '').trim(), init, cut, left: init - cut });
+        g.init += init; g.cut += cut; g.left += init - cut;
+      });
+      return Object.values(by).sort((a, b) => a.wbs.localeCompare(b.wbs));
+    }
+    function bwBar(pctUsed) {
+      const bar = document.createElement('div'); bar.className = 'h-1.5 bg-purple-100 rounded-full overflow-hidden';
+      const f = document.createElement('div'); f.className = 'h-full rounded-full ' + (pctUsed > 100 ? 'bg-red-500' : pctUsed >= 90 ? 'bg-amber-500' : 'bg-purple-700'); f.style.width = Math.min(100, Math.max(0, pctUsed)) + '%';
+      bar.appendChild(f); return bar;
+    }
+    function bwRender() {
+      if (!bwNet) return;
+      const model = bwModel(), q = bwE('bwSearch').value.trim().toLowerCase();
+      // cards
+      const T = model.reduce((a, g) => ({ init: a.init + g.init, cut: a.cut + g.cut, left: a.left + g.left, n: a.n + g.nets.length }), { init: 0, cut: 0, left: 0, n: 0 });
+      const cards = bwE('bwCards'); cards.textContent = '';
+      [['จำนวน WBS / โครงข่าย', model.length + ' / ' + T.n, null], ['เงินเริ่มแรกรวม (บาท)', fmtN(T.init), null], ['ตัดไปแล้ว (บาท)', fmtN(T.cut), T.init ? T.cut / T.init * 100 : 0], ['คงเหลือ (บาท)', fmtN(T.left), null]].forEach(([l, v, p]) => {
+        const d = document.createElement('div'); d.className = 'bg-white rounded-2xl border border-purple-100/80 shadow-card p-4';
+        const a = document.createElement('p'); a.className = 'text-[11px] text-gray-500'; a.textContent = l;
+        const b = document.createElement('p'); b.className = 'text-xl lg:text-2xl font-bold mt-1 ' + (l.startsWith('คงเหลือ') && T.left < 0 ? 'text-red-600' : 'text-gray-900'); b.textContent = v;
+        d.appendChild(a); d.appendChild(b);
+        if (p != null) { const c = document.createElement('p'); c.className = 'text-[10px] text-gray-400 mt-1'; c.textContent = 'ใช้ไป ' + fmtN(p) + '%'; d.appendChild(c); const bar = bwBar(p); bar.classList.add('mt-2'); d.appendChild(bar); }
+        cards.appendChild(d);
+      });
+      // list
+      const list = bwE('bwList'); list.textContent = '';
+      const shown = model.filter(g => !q || g.wbs.toLowerCase().includes(q) || g.name.toLowerCase().includes(q) || g.nets.some(n => n.net.toLowerCase().includes(q) || n.detail.toLowerCase().includes(q)));
+      if (!shown.length) { const p = document.createElement('p'); p.className = 'text-center text-xs text-gray-400 py-10 bg-white rounded-2xl border border-purple-100/80'; p.textContent = model.length ? 'ไม่พบ WBS ตามคำค้น' : 'ยังไม่มีข้อมูล กด "+ เพิ่ม WBS / โครงข่าย" เพื่อเริ่มกรอก'; list.appendChild(p); }
+      shown.forEach(g => {
+        const det = document.createElement('details'); det.className = 'bg-white rounded-2xl border border-purple-100/80 shadow-card overflow-hidden'; det.open = !!q || shown.length <= 5;
+        const sum = document.createElement('summary'); sum.className = 'cursor-pointer list-none p-4 flex flex-wrap items-center gap-3 hover:bg-purple-50/40';
+        const left = document.createElement('div'); left.className = 'min-w-0 flex-1';
+        const t1 = document.createElement('p'); t1.className = 'text-sm font-bold text-purple-800'; t1.textContent = g.wbs;
+        const t2 = document.createElement('p'); t2.className = 'text-[11px] text-gray-500 truncate'; t2.textContent = (g.name || '—') + ' • ' + g.nets.length + ' โครงข่าย';
+        left.appendChild(t1); left.appendChild(t2);
+        const right = document.createElement('div'); right.className = 'w-full sm:w-72 space-y-1';
+        const nums = document.createElement('p'); nums.className = 'text-[11px] text-gray-600 flex justify-between gap-2';
+        const s1 = document.createElement('span'); s1.textContent = 'ตัด ' + fmtN(g.cut) + ' / ' + fmtN(g.init);
+        const s2 = document.createElement('span'); s2.className = 'font-bold ' + (g.left < 0 ? 'text-red-600' : 'text-emerald-700'); s2.textContent = 'เหลือ ' + fmtN(g.left);
+        nums.appendChild(s1); nums.appendChild(s2); right.appendChild(nums); right.appendChild(bwBar(g.init ? g.cut / g.init * 100 : 0));
+        sum.appendChild(left); sum.appendChild(right); det.appendChild(sum);
+        const wrap = document.createElement('div'); wrap.className = 'overflow-x-auto border-t border-purple-50';
+        const tb = document.createElement('table'); tb.className = 'w-full text-xs';
+        const hr = tb.createTHead().insertRow(); hr.className = 'text-gray-500 bg-purple-50/50';
+        ['โครงข่าย', 'รายละเอียด', 'เงินเริ่มแรก', 'ตัดแล้ว', 'คงเหลือ', '% ใช้', ''].forEach((x, i) => { const th = document.createElement('th'); th.className = 'py-2 px-3 font-semibold whitespace-nowrap ' + (i >= 2 && i <= 5 ? 'text-right' : 'text-left'); th.textContent = x; hr.appendChild(th); });
+        const bd = tb.createTBody();
+        g.nets.forEach(n => {
+          const tr = bd.insertRow(); tr.className = 'border-t border-purple-50';
+          const pct = n.init ? n.cut / n.init * 100 : 0;
+          [[n.net, 'font-semibold text-gray-800'], [n.detail, 'text-gray-600'], [fmtN(n.init), 'text-right tabular-nums'], [fmtN(n.cut), 'text-right tabular-nums text-gray-600'], [fmtN(n.left), 'text-right tabular-nums font-bold ' + (n.left < 0 ? 'text-red-600' : 'text-emerald-700')], [fmtN(pct) + '%', 'text-right ' + (pct > 100 ? 'text-red-600 font-bold' : 'text-gray-600')]].forEach(([v, c]) => { const td = tr.insertCell(); td.className = 'py-2 px-3 whitespace-nowrap ' + c; td.textContent = v; });
+          const td = tr.insertCell(); td.className = 'py-1.5 px-3 whitespace-nowrap text-right';
+          const bc = document.createElement('button'); bc.className = 'text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 mr-1'; bc.textContent = '✂ ตัด'; bc.onclick = () => bwOpenCut({ wbs: g.wbs, net: n.net });
+          const be = document.createElement('button'); be.className = 'text-[11px] font-semibold px-2 py-1 rounded-lg text-purple-700 hover:bg-purple-50'; be.textContent = 'แก้ไข'; be.onclick = () => bwOpenNet(n.row);
+          td.appendChild(bc); td.appendChild(be);
+        });
+        wrap.appendChild(tb); det.appendChild(wrap);
+        const add = document.createElement('button'); add.className = 'm-3 text-[11px] font-semibold text-purple-700 hover:underline'; add.textContent = '+ เพิ่มโครงข่ายใน ' + g.wbs; add.onclick = () => bwOpenNet(null, g);
+        det.appendChild(add);
+        list.appendChild(det);
+      });
+      // history filter options
+      const hs = bwE('bwHistWbs'), keep = hs.value; hs.textContent = '';
+      [['', 'ทุก WBS']].concat(model.map(g => [g.wbs, g.wbs])).forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; hs.appendChild(o); });
+      hs.value = model.some(g => g.wbs === keep) ? keep : '';
+      bwRenderHistory();
+    }
+    function bwRenderHistory() {
+      const C = bwCut, body = bwE('bwHist'); body.textContent = '';
+      if (!C) return;
+      const f = bwE('bwHistWbs').value;
+      const rows = C.rows.filter(r => !f || (r[C.c('WBS')] || '').trim() === f).slice().sort((a, b) => String(b[C.c('วันที่')]).localeCompare(String(a[C.c('วันที่')])) || b._row - a._row);
+      if (!rows.length) { const tr = body.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.className = 'py-8 text-center text-gray-400'; td.textContent = 'ยังไม่มีรายการตัดงบ'; return; }
+      rows.forEach(r => {
+        const tr = body.insertRow(); tr.className = 'border-t border-purple-50 hover:bg-purple-50/40';
+        [[bwFmtDate(r[C.c('วันที่')]), ''], [r[C.c('WBS')], 'text-purple-800 font-semibold'], [r[C.c('โครงข่าย')], ''], [fmtN(num(r[C.c('จำนวนเงิน')])), 'text-right tabular-nums font-semibold'], [r[C.c('รายการ')], 'text-gray-600'], [r[C.c('เลขที่เอกสาร')], 'text-gray-600']].forEach(([v, c]) => { const td = tr.insertCell(); td.className = 'py-2 px-3 whitespace-nowrap ' + c; td.textContent = v || ''; });
+        const td = tr.insertCell(); td.className = 'py-1.5 px-3 text-right';
+        const del = document.createElement('button'); del.className = 'text-[11px] text-red-600 hover:underline'; del.textContent = 'ลบ';
+        let armed = false;
+        del.onclick = async () => {
+          if (!armed) { armed = true; del.textContent = 'กดอีกครั้งเพื่อลบ'; setTimeout(() => { armed = false; del.textContent = 'ลบ'; }, 4000); return; }
+          del.textContent = 'กำลังลบ…';
+          try { await apiSave({ url: BUDGET_WBS.url }, { pin: getPin(), action: 'delete', sheet: BUDGET_WBS.cut, row: r._row, expect: r._orig }); await bwLoad(); }
+          catch (e) { del.textContent = 'ลบไม่สำเร็จ'; bwE('bwMsg').textContent = e.message; }
+        };
+        td.appendChild(del);
+      });
+    }
+    // ---- ฟอร์ม ----
+    function bwField(label, el, note) {
+      const w = document.createElement('label'); w.className = 'block space-y-1 text-[11px] text-gray-500';
+      const sp = document.createElement('span'); sp.textContent = label; w.appendChild(sp);
+      el.classList.add('w-full', 'border', 'border-purple-200', 'rounded-lg', 'px-3', 'py-2', 'text-sm', 'text-gray-800', 'bg-white');
+      w.appendChild(el);
+      if (note) { const n = document.createElement('p'); n.className = 'text-[10px] text-gray-400'; n.textContent = note; w.appendChild(n); }
+      bwE('bwFormBody').appendChild(w); return el;
+    }
+    const bwInput = (type, v) => { const i = document.createElement('input'); i.type = type || 'text'; if (v != null) i.value = v; return i; };
+    function bwShowForm(title, onSave) {
+      bwE('bwFormTitle').textContent = title; bwE('bwFormMsg').textContent = '';
+      const btn = bwE('bwFormSave'); btn.disabled = false; btn.classList.remove('opacity-60');
+      btn.onclick = async () => {
+        btn.disabled = true; btn.classList.add('opacity-60');
+        try { if (await onSave() !== false) { bwCloseForm(); await bwLoad(); } }
+        catch (e) { bwE('bwFormMsg').textContent = 'บันทึกไม่สำเร็จ: ' + e.message; }
+        finally { btn.disabled = false; btn.classList.remove('opacity-60'); }
+      };
+      const m = bwE('bwForm'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function bwCloseForm() { const m = bwE('bwForm'); m.classList.add('hidden'); m.classList.remove('flex'); bwE('bwFormBody').textContent = ''; }
+    const bwMsgErr = t => { bwE('bwFormMsg').textContent = t; return false; };
+
+    function bwOpenNet(row, group) {
+      if (!bwNet) return;
+      const N = bwNet, C = bwCut;
+      bwE('bwFormBody').textContent = '';
+      const hasCuts = row && C.rows.some(r => bwKey(r[C.c('WBS')], r[C.c('โครงข่าย')]) === bwKey(row[N.c('WBS')], row[N.c('โครงข่าย')]));
+      const dl = document.createElement('datalist'); dl.id = 'bwWbsList';
+      [...new Set(N.rows.map(r => (r[N.c('WBS')] || '').trim()).filter(Boolean))].forEach(w => { const o = document.createElement('option'); o.value = w; dl.appendChild(o); });
+      bwE('bwFormBody').appendChild(dl);
+      const fW = bwField('เลข WBS *', bwInput('text', row ? row[N.c('WBS')] : group ? group.wbs : ''), hasCuts ? 'โครงข่ายนี้มีรายการตัดงบแล้ว จึงแก้เลข WBS / โครงข่ายไม่ได้' : null); fW.setAttribute('list', 'bwWbsList');
+      const fName = bwField('ชื่องาน WBS', bwInput('text', row ? row[N.c('ชื่องาน WBS')] : group ? group.name : ''));
+      const fNet = bwField('โครงข่าย *', bwInput('text', row ? row[N.c('โครงข่าย')] : ''));
+      const fDet = bwField('รายละเอียดโครงข่าย', bwInput('text', row ? row[N.c('รายละเอียดโครงข่าย')] : ''));
+      const fAmt = bwField('เงินเริ่มแรก (บาท) *', bwInput('number', row ? num(row[N.c('เงินเริ่มแรก')]) : '')); fAmt.step = '0.01'; fAmt.min = '0';
+      if (hasCuts) { fW.readOnly = true; fNet.readOnly = true; fW.classList.add('bg-gray-50'); fNet.classList.add('bg-gray-50'); }
+      fW.onchange = () => { if (!fName.value) { const g = N.rows.find(r => (r[N.c('WBS')] || '').trim() === fW.value.trim()); if (g) fName.value = g[N.c('ชื่องาน WBS')] || ''; } };
+      bwShowForm(row ? 'แก้ไขโครงข่าย' : 'เพิ่ม WBS / โครงข่าย', async () => {
+        const w = fW.value.trim(), n = fNet.value.trim(), amt = fAmt.value.trim();
+        if (!w || !n) return bwMsgErr('กรอกเลข WBS และโครงข่าย');
+        if (!(Number(amt) > 0)) return bwMsgErr('กรอกเงินเริ่มแรกมากกว่า 0');
+        const dup = N.rows.find(r => r !== row && bwKey(r[N.c('WBS')], r[N.c('โครงข่าย')]) === bwKey(w, n));
+        if (dup) return bwMsgErr('มีโครงข่ายนี้ใน WBS นี้แล้ว');
+        const vals = N.h.map(() => '');
+        if (row) N.h.forEach((_, i) => vals[i] = row[i] || '');
+        vals[N.c('WBS')] = w; vals[N.c('ชื่องาน WBS')] = fName.value.trim(); vals[N.c('โครงข่าย')] = n; vals[N.c('รายละเอียดโครงข่าย')] = fDet.value.trim(); vals[N.c('เงินเริ่มแรก')] = String(Number(amt));
+        if (N.c('บันทึกเมื่อ') >= 0) vals[N.c('บันทึกเมื่อ')] = new Date().toLocaleString('th-TH');
+        const body = { pin: getPin(), sheet: BUDGET_WBS.net, values: vals, action: row ? 'update' : 'append' };
+        if (row) { body.row = row._row; body.expect = row._orig; }
+        await apiSave({ url: BUDGET_WBS.url }, body);
+      });
+    }
+
+    function bwOpenCut(pre) {
+      if (!bwNet) return;
+      const C = bwCut, model = bwModel();
+      if (!model.length) { bwE('bwMsg').textContent = 'ยังไม่มีโครงข่าย กรอก WBS / โครงข่ายก่อน'; return; }
+      bwE('bwFormBody').textContent = '';
+      const fW = bwField('เลือก WBS *', document.createElement('select'));
+      model.forEach(g => { const o = document.createElement('option'); o.value = g.wbs; o.textContent = g.wbs + (g.name ? ' — ' + g.name : ''); fW.appendChild(o); });
+      const fN = bwField('เลือกโครงข่าย *', document.createElement('select'));
+      const info = document.createElement('div'); info.className = 'rounded-xl bg-purple-50 p-3 text-xs space-y-1'; bwE('bwFormBody').appendChild(info);
+      const fAmt = bwField('จำนวนเงินที่ตัด (บาท) *', bwInput('number')); fAmt.step = '0.01'; fAmt.min = '0';
+      const fDate = bwField('วันที่', bwInput('date', bwTodayIso()));
+      const fItem = bwField('รายการ / รายละเอียด', bwInput('text'));
+      const fDoc = bwField('เลขที่เอกสาร', bwInput('text'));
+      const cur = () => { const g = model.find(x => x.wbs === fW.value); return g && g.nets.find(n => n.net === fN.value); };
+      const fillNets = () => {
+        const g = model.find(x => x.wbs === fW.value); fN.textContent = '';
+        (g ? g.nets : []).forEach(n => { const o = document.createElement('option'); o.value = n.net; o.textContent = n.net + ' (เหลือ ' + fmtN(n.left) + ')'; fN.appendChild(o); });
+      };
+      const preview = () => {
+        const n = cur(); info.textContent = '';
+        if (!n) return;
+        const amt = Number(fAmt.value) || 0, after = n.left - amt;
+        [['เงินเริ่มแรก', fmtN(n.init), 'text-gray-700'], ['ตัดไปแล้ว', fmtN(n.cut), 'text-gray-700'], ['คงเหลือตอนนี้', fmtN(n.left), 'text-emerald-700 font-bold'], ['คงเหลือหลังตัด', fmtN(after), after < 0 ? 'text-red-600 font-bold' : 'text-purple-800 font-bold']].forEach(([l, v, c]) => {
+          const p = document.createElement('p'); p.className = 'flex justify-between';
+          const a = document.createElement('span'); a.className = 'text-gray-500'; a.textContent = l;
+          const b = document.createElement('span'); b.className = c; b.textContent = v + ' บาท';
+          p.appendChild(a); p.appendChild(b); info.appendChild(p);
+        });
+        if (after < 0) { const w = document.createElement('p'); w.className = 'text-red-600 font-semibold'; w.textContent = 'ยอดที่ตัดเกินเงินคงเหลือของโครงข่ายนี้'; info.appendChild(w); }
+      };
+      fW.onchange = () => { fillNets(); preview(); }; fN.onchange = preview; fAmt.oninput = preview;
+      if (pre) fW.value = pre.wbs;
+      fillNets(); if (pre && pre.net) fN.value = pre.net;
+      preview();
+      setTimeout(() => fAmt.focus(), 50);
+      bwShowForm('ตัดงบโครงข่าย', async () => {
+        const n = cur(), amt = Number(fAmt.value);
+        if (!n) return bwMsgErr('เลือก WBS และโครงข่าย');
+        if (!(amt > 0)) return bwMsgErr('กรอกจำนวนเงินที่ตัดมากกว่า 0');
+        if (amt > n.left + 0.001) return bwMsgErr('ตัดเกินเงินคงเหลือ (เหลือ ' + fmtN(n.left) + ' บาท)');
+        const vals = C.h.map(() => '');
+        vals[C.c('วันที่')] = fDate.value || bwTodayIso(); vals[C.c('WBS')] = fW.value; vals[C.c('โครงข่าย')] = fN.value;
+        vals[C.c('จำนวนเงิน')] = String(Math.round(amt * 100) / 100); vals[C.c('รายการ')] = fItem.value.trim(); vals[C.c('เลขที่เอกสาร')] = fDoc.value.trim();
+        if (C.c('บันทึกเมื่อ') >= 0) vals[C.c('บันทึกเมื่อ')] = new Date().toLocaleString('th-TH');
+        await apiSave({ url: BUDGET_WBS.url }, { pin: getPin(), sheet: BUDGET_WBS.cut, values: vals, action: 'append' });
+      });
     }
 
     function tpAnalyze() {
