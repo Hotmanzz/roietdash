@@ -538,6 +538,35 @@
     </main>
   </div>
 
+  <!-- ATTACHMENTS PANEL (WBS) -->
+  <div id="atPanel" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 modal-backdrop" onclick="if(event.target.id==='atPanel')closeAttach()">
+    <div class="bg-white rounded-3xl shadow-2xl border border-purple-100 max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-purple-800 to-purple-600 text-white flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-white/80">ผังงาน &amp; เอกสาร</p>
+          <h3 id="atWbs" class="text-sm font-bold truncate"></h3>
+          <p id="atDesc" class="text-[11px] text-white/80 truncate"></p>
+        </div>
+        <button onclick="closeAttach()" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs shrink-0">ปิด</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div id="atList" class="space-y-2"></div>
+        <div class="border-t border-purple-50 pt-4">
+          <p class="text-xs font-bold text-gray-800 mb-2">แนบไฟล์ใหม่</p>
+          <div id="atPinRow" class="hidden mb-2 flex gap-2">
+            <input id="atPin" type="password" inputmode="numeric" autocomplete="off" placeholder="รหัส PIN สำหรับอัปโหลด" class="flex-1 border border-purple-200 rounded-lg px-3 py-2 text-xs">
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="atKind" class="border border-purple-200 rounded-lg px-2.5 py-2 text-xs bg-white"><option>ผังงาน</option><option>เอกสาร</option></select>
+            <input id="atFile" type="file" class="flex-1 min-w-0 text-xs file:mr-2 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-purple-50 file:text-purple-800 file:font-semibold">
+            <button id="atUpBtn" onclick="uploadAttach()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold">อัปโหลด</button>
+          </div>
+          <p id="atMsg" class="text-[11px] text-gray-500 mt-2">ไฟล์ละไม่เกิน 20 MB • ทุกคนที่มีลิงก์แดชบอร์ดเปิดดูได้</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- EDIT FORM (topic page) -->
   <div id="tpEdit" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 modal-backdrop" onclick="if(event.target.id==='tpEdit')closeEditForm()">
     <div class="bg-white rounded-3xl shadow-2xl border border-purple-100 max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
@@ -892,6 +921,8 @@
         ]
       }
     };
+    // ไฟล์แนบ (ผังงาน/เอกสาร) ของงาน WBS ในหัวข้อ #5 ใช้ Apps Script ตัวเดียวกับหัวข้อ #7
+    const WBS_ATTACH = { topic: 5, url: DATA_API[7].url, wbsCol: 'WBS' };
     const PIN_KEY = 'roietdash_pin';
     const getPin = () => { try { return localStorage.getItem(PIN_KEY) || ''; } catch (e) { return ''; } };
     const setPin = v => { try { v ? localStorage.setItem(PIN_KEY, v) : localStorage.removeItem(PIN_KEY); } catch (e) {} };
@@ -1121,6 +1152,7 @@
         }
         tpEl('tpMsg').textContent = 'โหลดเมื่อ ' + new Date().toLocaleString('th-TH') + (tpRows.length ? '' : ' • ยังไม่มีข้อมูลจริงในชีตนี้ กด "Google Sheets" เพื่อเพิ่มข้อมูล');
         tpApply();
+        if (n === WBS_ATTACH.topic) loadAttachments();
       } catch (e) {
         if (seq !== tpSeq) return;
         tpRows = []; tpCols = [];
@@ -1228,6 +1260,83 @@
       } finally { btn.disabled = false; btn.classList.remove('opacity-60'); }
     }
 
+
+    // ---- ไฟล์แนบของงาน WBS ----
+    let atMap = {}, atLoadedFor = null, atCurrent = null;
+    const atUsable = () => tpId === WBS_ATTACH.topic && /^https:\/\/script\.google\.com\//.test(WBS_ATTACH.url) && tpCols.indexOf(WBS_ATTACH.wbsCol) >= 0;
+    async function loadAttachments() {
+      if (!/^https:\/\/script\.google\.com\//.test(WBS_ATTACH.url)) return;
+      try {
+        const res = await fetch(WBS_ATTACH.url + '?action=attachments', { cache: 'no-store' });
+        const j = await res.json();
+        if (!j.ok) throw new Error(j.error);
+        atMap = {};
+        j.files.forEach(f => { (atMap[f.wbs] = atMap[f.wbs] || []).push(f); });
+        atLoadedFor = Date.now();
+      } catch (e) { atMap = {}; atLoadedFor = null; }
+      if (tpId === WBS_ATTACH.topic) { tpApply(); if (atCurrent) drawAttachList(); }
+    }
+    function openAttach(row) {
+      const wi = tpCols.indexOf(WBS_ATTACH.wbsCol), di = tpCols.indexOf('คำอธิบาย');
+      atCurrent = { wbs: (row[wi] || '').trim(), desc: di >= 0 ? (row[di] || '') : '' };
+      tpEl('atWbs').textContent = atCurrent.wbs;
+      tpEl('atDesc').textContent = atCurrent.desc;
+      tpEl('atFile').value = ''; tpEl('atMsg').textContent = 'ไฟล์ละไม่เกิน 20 MB • ทุกคนที่มีลิงก์แดชบอร์ดเปิดดูได้';
+      tpEl('atPinRow').classList.toggle('hidden', !!getPin());
+      drawAttachList();
+      const m = tpEl('atPanel'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeAttach() { const m = tpEl('atPanel'); m.classList.add('hidden'); m.classList.remove('flex'); atCurrent = null; }
+    function drawAttachList() {
+      const box = tpEl('atList'); box.textContent = '';
+      const files = (atMap[atCurrent.wbs] || []).slice().sort((a, b) => a.kind.localeCompare(b.kind, 'th'));
+      if (!files.length) { const p = document.createElement('p'); p.className = 'text-xs text-gray-400 text-center py-6'; p.textContent = atLoadedFor ? 'ยังไม่มีผังงานหรือเอกสารของงานนี้' : 'กำลังโหลดรายการไฟล์…'; box.appendChild(p); return; }
+      files.forEach(f => {
+        const row = document.createElement('div'); row.className = 'flex items-center gap-3 p-2.5 rounded-xl border border-purple-100 hover:bg-purple-50/50';
+        const tag = document.createElement('span'); tag.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ' + (f.kind === 'ผังงาน' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'); tag.textContent = f.kind;
+        const info = document.createElement('div'); info.className = 'min-w-0 flex-1';
+        const a = document.createElement('a'); a.className = 'block text-xs font-semibold text-purple-800 hover:underline truncate'; a.textContent = f.name; a.target = '_blank'; a.rel = 'noopener';
+        if (/^https:\/\//.test(f.url)) a.href = f.url;
+        const at = document.createElement('p'); at.className = 'text-[10px] text-gray-400'; at.textContent = f.at ? 'อัปโหลดเมื่อ ' + f.at : '';
+        info.appendChild(a); info.appendChild(at);
+        row.appendChild(tag); row.appendChild(info);
+        if (getPin()) {
+          const del = document.createElement('button'); del.className = 'text-[11px] text-red-600 hover:underline shrink-0'; del.textContent = 'ลบ';
+          let armed = false;
+          del.onclick = async () => {
+            if (!armed) { armed = true; del.textContent = 'กดอีกครั้งเพื่อลบ'; setTimeout(() => { armed = false; del.textContent = 'ลบ'; }, 4000); return; }
+            del.textContent = 'กำลังลบ…';
+            try {
+              await apiSave({ url: WBS_ATTACH.url }, { pin: getPin(), action: 'deleteAttachment', id: f.id });
+              atMap[f.wbs] = (atMap[f.wbs] || []).filter(x => x.id !== f.id);
+              drawAttachList(); tpApply();
+            } catch (e) { del.textContent = 'ลบไม่สำเร็จ'; tpEl('atMsg').textContent = e.message; }
+          };
+          row.appendChild(del);
+        }
+        box.appendChild(row);
+      });
+    }
+    async function uploadAttach() {
+      const msg = tpEl('atMsg'), btn = tpEl('atUpBtn'), file = tpEl('atFile').files[0];
+      if (!file) { msg.textContent = 'เลือกไฟล์ก่อน'; return; }
+      if (file.size > 20 * 1024 * 1024) { msg.textContent = 'ไฟล์ใหญ่เกิน 20 MB'; return; }
+      let pin = getPin();
+      if (!pin) { pin = tpEl('atPin').value.trim(); if (!pin) { msg.textContent = 'ใส่รหัส PIN ก่อนอัปโหลด'; return; } }
+      btn.disabled = true; btn.classList.add('opacity-60'); msg.textContent = 'กำลังอัปโหลด ' + file.name + '…';
+      try {
+        const data = await new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = bad; r.readAsDataURL(file); });
+        const j = await apiSave({ url: WBS_ATTACH.url }, { pin, action: 'upload', wbs: atCurrent.wbs, kind: tpEl('atKind').value, name: file.name, mime: file.type || 'application/octet-stream', data });
+        setPin(pin); tpEl('atPinRow').classList.add('hidden');
+        (atMap[j.file.wbs] = atMap[j.file.wbs] || []).push(j.file);
+        tpEl('atFile').value = ''; msg.textContent = 'อัปโหลด ' + j.file.name + ' แล้ว';
+        drawAttachList(); tpApply();
+      } catch (e) {
+        if (/รหัส/.test(e.message)) { setPin(''); tpEl('atPinRow').classList.remove('hidden'); }
+        msg.textContent = 'อัปโหลดไม่สำเร็จ: ' + e.message;
+      } finally { btn.disabled = false; btn.classList.remove('opacity-60'); }
+    }
+
     function tpAnalyze() {
       const info = { num: [], filt: [], text: [], pct: [], plan: [], actual: [] };
       tpCols.forEach((c, i) => {
@@ -1323,10 +1432,14 @@
       tpApply();
     }
 
-    const tpChipDefs = () => tpInfo.pct.length ? [
-      { key: 'over', label: 'เบิกเกิน 100%', cls: 'bg-red-600 text-white', test: r => tpInfo.pct.some(i => num(r[i]) > 100) },
-      { key: 'zero', label: 'ยังไม่เบิก (0%)', cls: 'bg-amber-100 text-amber-800', test: r => tpInfo.pct.every(i => num(r[i]) === 0) }
-    ] : [];
+    const tpChipDefs = () => {
+      const c = tpInfo.pct.length ? [
+        { key: 'over', label: 'เบิกเกิน 100%', cls: 'bg-red-600 text-white', test: r => tpInfo.pct.some(i => num(r[i]) > 100) },
+        { key: 'zero', label: 'ยังไม่เบิก (0%)', cls: 'bg-amber-100 text-amber-800', test: r => tpInfo.pct.every(i => num(r[i]) === 0) }
+      ] : [];
+      if (atUsable() && atLoadedFor) { const wi = tpCols.indexOf(WBS_ATTACH.wbsCol); c.push({ key: 'att', label: 'มีผัง/เอกสาร', cls: 'bg-sky-100 text-sky-800', test: r => (atMap[(r[wi] || '').trim()] || []).length > 0 }); }
+      return c;
+    };
 
     function tpApply() {
       const base = tpRows.filter(r => {
@@ -1389,6 +1502,8 @@
       if (!tpCols.length) { tpEl('tpShown').textContent = ''; tpEl('tpMore').classList.add('hidden'); return; }
       const htr = head.insertRow();
       const th0 = document.createElement('th'); th0.className = 'py-2.5 px-3 text-left font-semibold text-gray-500'; th0.textContent = 'ลำดับ'; htr.appendChild(th0);
+      const withAt = atUsable(), wiAt = tpCols.indexOf(WBS_ATTACH.wbsCol);
+      if (withAt) { const th = document.createElement('th'); th.className = 'py-2.5 px-3 text-left font-semibold text-gray-600 whitespace-nowrap'; th.textContent = 'ผัง/เอกสาร'; htr.appendChild(th); }
       tpCols.forEach((c, i) => {
         const th = document.createElement('th');
         const numeric = tpInfo.num.includes(i);
@@ -1399,12 +1514,21 @@
       });
       const shown = tpView.slice(0, tpLimit);
       if (!shown.length) {
-        const tr = body.insertRow(); const td = tr.insertCell(); td.colSpan = tpCols.length + 1; td.className = 'py-10 text-center text-gray-400'; td.textContent = tpRows.length ? 'ไม่พบรายการตามตัวกรอง' : 'ยังไม่มีข้อมูล';
+        const tr = body.insertRow(); const td = tr.insertCell(); td.colSpan = tpCols.length + 1 + (withAt ? 1 : 0); td.className = 'py-10 text-center text-gray-400'; td.textContent = tpRows.length ? 'ไม่พบรายการตามตัวกรอง' : 'ยังไม่มีข้อมูล';
       }
       shown.forEach((r, k) => {
         const tr = body.insertRow(); tr.className = 'border-t border-purple-50 hover:bg-purple-50/40' + (tpApi ? ' cursor-pointer' : '');
         if (tpApi) tr.onclick = () => openEditForm(r);
         const td0 = tr.insertCell(); td0.className = 'py-2 px-3 text-gray-400'; td0.textContent = k + 1;
+        if (withAt) {
+          const td = tr.insertCell(); td.className = 'py-1.5 px-3 whitespace-nowrap';
+          const nf = (atMap[(r[wiAt] || '').trim()] || []).length;
+          const b = document.createElement('button');
+          b.className = 'text-[11px] font-semibold px-2 py-1 rounded-lg ' + (nf ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'text-gray-400 hover:bg-purple-50 hover:text-purple-700');
+          b.textContent = nf ? '📎 ' + nf + ' ไฟล์' : '+ แนบ';
+          b.onclick = e => { e.stopPropagation(); openAttach(r); };
+          td.appendChild(b);
+        }
         tpCols.forEach((c, i) => {
           const td = tr.insertCell(); const v = (r[i] || '').trim();
           if (tpInfo.pct.includes(i) && v !== '') {
