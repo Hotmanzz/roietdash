@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Dashboard ผปบ.รอ | แผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234C1D95%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%237E22CE%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F59E0B%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2218%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M14%2046h36%22%20stroke%3D%22%23FDE68A%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22/%3E%3Cpath%20d%3D%22M22%2046l6-26h8l6%2026M25%2034h14M23.5%2040h17M28%2020l-6-4M36%2020l6-4%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M34%209l-9%2015h6l-3%2011%2010-16h-6l2-10z%22%20fill%3D%22%23FCD34D%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" />
   <meta name="claude:search" content="Operations and maintenance dashboard for the Roi Et provincial electricity office (PEA), fiscal year 2569. Shows budget and WBS usage, a per-topic data repository with CSV import, outage schedules and reports with KPI cards and charts, plus a searchable menu of 12 tools. Purple and amber theme, Thai language." />
 
   <!-- Google Fonts: Prompt & Sarabun -->
@@ -53,6 +54,12 @@
     :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); color-scheme: light; }
     body {
       background-color: #F8F7FC;
+      background-image:
+        radial-gradient(1200px 500px at 100% -10%, rgba(245, 158, 11, 0.08), transparent 60%),
+        radial-gradient(900px 500px at -10% 0%, rgba(124, 58, 237, 0.09), transparent 60%),
+        radial-gradient(rgba(106, 27, 154, 0.06) 1px, transparent 1px);
+      background-size: auto, auto, 22px 22px;
+      background-attachment: fixed;
       color: #1E1B2E;
       font-family: 'Prompt', 'Sarabun', sans-serif;
     }
@@ -86,6 +93,15 @@
       background: linear-gradient(135deg, #1E1B2E 0%, #3B1A5C 55%, #581C87 100%);
     }
 
+    .hero-gradient {
+      background: radial-gradient(600px 300px at 85% 20%, rgba(251, 191, 36, 0.35), transparent 60%),
+                  linear-gradient(120deg, #2E1065 0%, #5B21B6 45%, #7E22CE 75%, #B45309 130%);
+    }
+    @keyframes flow { to { stroke-dashoffset: -40; } }
+    .hero-wire { stroke-dasharray: 6 14; animation: flow 2.5s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .hero-wire { animation: none; } }
+    .tile-card:hover .tile-icon { transform: scale(1.08) rotate(-4deg); }
+
     .modal-backdrop {
       background-color: rgba(15, 10, 30, 0.55);
       backdrop-filter: blur(4px);
@@ -112,8 +128,10 @@
       <!-- Brand Logo -->
       <div class="px-5 py-5 border-b border-purple-50 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-800 via-purple-700 to-amber-500 flex items-center justify-center text-white shadow-md">
-            <i data-lucide="zap" class="w-6 h-6 fill-amber-300 text-amber-200"></i>
+          <div class="relative w-12 h-12 shrink-0 drop-shadow-md">
+            <svg class="w-12 h-12" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="emG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C1D95"/><stop offset=".6" stop-color="#7E22CE"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="18" fill="url(#emG)"/><path d="M14 46h36" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M22 46l6-26h8l6 26M25 34h14M23.5 40h17M28 20l-6-4M36 20l6-4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="M34 9l-9 15h6l-3 11 10-16h-6l2-10z" fill="#FCD34D" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            <!-- ใส่โลโก้หน่วยงานได้: อัปโหลดไฟล์ชื่อ logo.png ไว้โฟลเดอร์เดียวกับ index.html -->
+            <img src="logo.png" alt="" class="absolute inset-0 w-12 h-12 object-contain rounded-xl bg-white" onerror="this.remove()">
           </div>
           <div>
             <h1 class="text-base font-bold text-pea-purpleDark leading-tight tracking-tight">ผปบ.รอ. Dashboard</h1>
@@ -249,24 +267,64 @@
         <!-- VIEW 1: HOME (DASHBOARD OVERVIEW) -->
         <section id="view-home" class="space-y-6 animate-fadeIn">
 
-          <!-- Greeting & Quick Filter Bar -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h1 class="text-xl lg:text-2xl font-bold text-gray-900">ศูนย์ติดตามข้อมูล ผปบ.รอ. <span class="text-purple-700">(กฟจ.ร้อยเอ็ด)</span></h1>
-              <p class="text-xs lg:text-sm text-gray-500 mt-0.5">สรุปภาพรวมงบประมาณ แผนงานปฏิบัติการ และรายงานประจำปี 2569</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="currentDateBadge" class="inline-flex items-center gap-1.5 text-xs font-medium bg-white border border-purple-100 text-gray-700 px-3 py-1.5 rounded-xl shadow-sm">
-                <i data-lucide="calendar" class="w-3.5 h-3.5 text-purple-600"></i>
-                วันเสาร์ที่ 19 ธันวาคม 2569
+          <!-- HERO -->
+          <div class="hero-gradient relative overflow-hidden rounded-3xl text-white shadow-lg">
+            <svg class="absolute right-0 bottom-0 h-full w-[85%] sm:w-[62%] max-w-[560px] opacity-30 sm:opacity-90 pointer-events-none" viewBox="0 0 560 220" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+              <circle cx="430" cy="62" r="34" fill="#FCD34D" opacity=".85"/>
+              <circle cx="430" cy="62" r="52" fill="#FCD34D" opacity=".15"/>
+              <path d="M0 200 Q120 150 240 178 T560 160 V220 H0Z" fill="#fff" opacity=".07"/>
+              <path d="M40 220 Q200 170 360 196 T560 184 V220Z" fill="#fff" opacity=".08"/>
+              <!-- transmission tower -->
+              <g stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" opacity=".85">
+                <path d="M300 205 L322 70 L344 205"/><path d="M308 160 H336 M312 130 H332 M316 100 H328"/>
+                <path d="M308 160 L332 130 M336 160 L312 130 M312 130 L328 100 M332 130 L316 100"/>
+                <path d="M292 96 H352 M298 80 H346"/><path d="M292 96 v8 M352 96 v8 M298 80 v7 M346 80 v7"/>
+              </g>
+              <!-- poles -->
+              <g stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+                <path d="M120 205 V118 M106 126 H134"/><path d="M470 205 V112 M456 120 H484"/><path d="M540 205 V124 M528 131 H552"/>
+              </g>
+              <!-- wires -->
+              <g fill="none" stroke="#FDE68A" stroke-width="1.6" opacity=".9">
+                <path class="hero-wire" d="M-10 140 Q55 160 106 126 Q200 150 292 104"/>
+                <path class="hero-wire" d="M-10 150 Q60 168 134 126 Q215 158 298 88"/>
+                <path class="hero-wire" d="M352 104 Q410 140 456 120 Q500 136 528 131 Q546 134 570 128"/>
+                <path class="hero-wire" d="M346 88 Q415 130 484 120 Q520 132 552 131"/>
+              </g>
+              <!-- houses -->
+              <g fill="#fff" opacity=".9">
+                <path d="M160 205 v-22 l14-12 14 12 v22z"/><rect x="170" y="190" width="7" height="15" fill="#7E22CE"/>
+                <path d="M196 205 v-16 l11-9 11 9 v16z" opacity=".75"/>
+                <path d="M380 205 v-26 l16-14 16 14 v26z"/><rect x="391" y="186" width="9" height="9" fill="#FCD34D"/>
+                <path d="M418 205 v-18 l12-10 12 10 v18z" opacity=".75"/><rect x="426" y="194" width="7" height="7" fill="#FCD34D"/>
+              </g>
+              <path d="M240 40 l-8 14 h6 l-4 12 11-16 h-6 l3-10z" fill="#FCD34D"/>
+            </svg>
+            <div class="relative p-6 lg:p-8 max-w-xl">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/15 border border-white/20 backdrop-blur px-3 py-1 rounded-full">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i> กฟจ.ร้อยเอ็ด • แผนกปฏิบัติการและบำรุงรักษา
               </span>
+              <h1 class="mt-3 text-2xl lg:text-3xl font-bold leading-tight">ศูนย์ติดตามข้อมูล <span class="text-amber-300">ผปบ.รอ.</span></h1>
+              <p class="mt-1.5 text-sm text-white/80">งบประมาณ • งาน WBS • แผนงานปฏิบัติการ รวมไว้ในที่เดียว ข้อมูลดึงจาก Google Sheets ของแผนก</p>
+              <div class="mt-4 flex flex-wrap items-center gap-2">
+                <span id="currentDateBadge" class="inline-flex items-center gap-1.5 text-xs font-medium bg-white text-purple-900 px-3 py-1.5 rounded-xl shadow-sm">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-purple-600"></i><span id="currentDateText"></span>
+                </span>
+                <button onclick="openModalById(26)" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-purple-950 px-3 py-1.5 rounded-xl shadow-sm transition">
+                  <i data-lucide="scissors" class="w-3.5 h-3.5"></i>ตัดงบ WBS
+                </button>
+                <button onclick="openModalById(5)" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/15 hover:bg-white/25 border border-white/20 px-3 py-1.5 rounded-xl transition">
+                  <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>งานปรับปรุง/ย้ายแนว
+                </button>
+              </div>
             </div>
           </div>
 
           <!-- ROW 1: KPI CARDS (3 Cards) -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-4">
             <!-- KPI 1 -->
-            <button onclick="openModalById(1)" class="text-left bg-white rounded-2xl p-4 border border-purple-100/80 shadow-card hover:shadow-md hover:-translate-y-0.5 transition-all group">
+            <button onclick="openModalById(1)" class="relative overflow-hidden text-left bg-white rounded-2xl p-4 pt-5 border border-purple-100/80 shadow-card hover:shadow-md hover:-translate-y-0.5 transition-all group">
+              <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-700 to-fuchsia-500"></span>
               <div class="flex items-center justify-between mb-3">
                 <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center group-hover:bg-purple-700 group-hover:text-white transition">
                   <i data-lucide="pie-chart" class="w-4 h-4"></i>
@@ -279,7 +337,8 @@
             </button>
 
             <!-- KPI 2 -->
-            <button onclick="openModalById(4)" class="text-left bg-white rounded-2xl p-4 border border-purple-100/80 shadow-card hover:shadow-md hover:-translate-y-0.5 transition-all group">
+            <button onclick="openModalById(4)" class="relative overflow-hidden text-left bg-white rounded-2xl p-4 pt-5 border border-purple-100/80 shadow-card hover:shadow-md hover:-translate-y-0.5 transition-all group">
+              <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 to-orange-400"></span>
               <div class="flex items-center justify-between mb-3">
                 <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition">
                   <i data-lucide="zap-off" class="w-4 h-4"></i>
@@ -292,7 +351,8 @@
             </button>
 
             <!-- KPI 3 -->
-            <button onclick="openModalById(7)" class="text-left bg-white rounded-2xl p-4 border border-purple-100/80 shadow-card hover:shadow-md hover:-translate-y-0.5 transition-all group">
+            <button onclick="openModalById(7)" class="relative overflow-hidden text-left bg-white rounded-2xl p-4 pt-5 border border-purple-100/80 shadow-card hover:shadow-md hover:-translate-y-0.5 transition-all group">
+              <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-600 to-sky-500"></span>
               <div class="flex items-center justify-between mb-3">
                 <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
                   <i data-lucide="map" class="w-4 h-4"></i>
@@ -318,8 +378,6 @@
               </div>
 
               <div class="space-y-2.5 flex-1">
-
-
                 <button onclick="openModalById(12)" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-purple-50/70 hover:bg-purple-50 transition text-left">
                   <div class="flex items-center gap-2.5">
                     <i data-lucide="cable" class="w-4 h-4 text-purple-700 shrink-0"></i>
@@ -361,11 +419,11 @@
                 </div>
                 <div>
                   <h3 class="text-sm font-bold text-gray-900">เมนูด่วนทั้งหมด (ครบทั้ง 12 หัวข้อ ผปบ.รอ.)</h3>
-                  <p class="text-[11px] text-gray-500">คลิกที่ปุ่มใดก็ได้เพื่อเปิดดูรายละเอียดและข้อมูลจำลอง</p>
+                  <p class="text-[11px] text-gray-500">กดที่หัวข้อเพื่อเปิดดูข้อมูล กรอง และแนบเอกสาร</p>
                 </div>
               </div>
             </div>
-            <div id="quickMenuAllContainer" class="flex flex-wrap gap-2"></div>
+            <div id="quickMenuAllContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
           </div>
 
         </section>
@@ -413,7 +471,7 @@
       <!-- FOOTER -->
       <footer class="px-4 lg:px-7 py-4 border-t border-purple-100/70 bg-white/60 text-center sm:flex sm:items-center sm:justify-between text-[11px] text-gray-500">
         <p>© 2569 แผนกปฏิบัติการและบำรุงรักษา การไฟฟ้าส่วนภูมิภาคจังหวัดร้อยเอ็ด (ผปบ.รอ. / กฟจ.รอ.)</p>
-        <p class="mt-1 sm:mt-0">ข้อมูลในหน้านี้เป็นข้อมูลจำลองเพื่อการทดสอบและแสดงผลระบบ Dashboard</p>
+        <p class="mt-1 sm:mt-0">ข้อมูลจาก Google Sheets ของแผนก • บางส่วนต้องใช้รหัส PIN</p>
       </footer>
     </div>
   </div>
@@ -761,14 +819,31 @@
     // ==============================
     // QUICK ACCESS BAR (ALL 12)
     // ==============================
+    function renderCurrentDate() {
+      const el = document.getElementById('currentDateText');
+      if (el) el.textContent = new Date().toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    window.addEventListener('load', renderCurrentDate);
+
     function renderQuickAccessBar() {
       const container = document.getElementById('quickMenuAllContainer');
-      container.innerHTML = menuItems.map(item => `
-        <button onclick="openModalById(${item.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-pea-bg border border-purple-100 text-gray-700 hover:bg-purple-700 hover:text-white hover:border-purple-700 transition">
-          <i data-lucide="${item.icon}" class="w-3.5 h-3.5 opacity-80"></i>
-          <span>${item.title}</span>
-        </button>
-      `).join('');
+      const CAT = { budget: ['from-purple-700 to-fuchsia-500', 'text-purple-700 bg-purple-50'], operations: ['from-amber-500 to-orange-400', 'text-amber-800 bg-amber-50'], reports: ['from-sky-600 to-cyan-400', 'text-sky-800 bg-sky-50'] };
+      container.textContent = '';
+      menuItems.forEach(item => {
+        const [grad, chip] = CAT[item.category] || CAT.budget;
+        const b = document.createElement('button');
+        b.className = 'tile-card group text-left flex items-center gap-3 p-3 rounded-2xl border border-purple-100 bg-white hover:border-purple-300 hover:shadow-md hover:-translate-y-0.5 transition-all';
+        b.onclick = () => openModalById(item.id);
+        const ic = document.createElement('div'); ic.className = 'tile-icon w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br ' + grad + ' text-white flex items-center justify-center shadow-sm transition-transform';
+        const i = document.createElement('i'); i.setAttribute('data-lucide', item.icon); i.className = 'w-5 h-5'; ic.appendChild(i);
+        const tx = document.createElement('div'); tx.className = 'min-w-0 flex-1';
+        const t = document.createElement('p'); t.className = 'text-xs font-semibold text-gray-900 leading-snug line-clamp-2'; t.textContent = item.title;
+        const c = document.createElement('span'); c.className = 'inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ' + chip; c.textContent = item.catLabel;
+        tx.appendChild(t); tx.appendChild(c);
+        const num = document.createElement('span'); num.className = 'text-[10px] font-bold text-gray-300 group-hover:text-purple-400'; num.textContent = '#' + item.id;
+        b.appendChild(ic); b.appendChild(tx); b.appendChild(num);
+        container.appendChild(b);
+      });
     }
 
     // ==============================
@@ -974,6 +1049,11 @@
     // หัวข้อที่อ่าน/แก้ข้อมูลผ่าน Apps Script (ใส่ URL เว็บแอปที่ลงท้าย /exec)
     // numberCol = คอลัมน์เลขที่ที่จองไว้ล่วงหน้า ใช้กับปุ่ม "ขอเลขใหม่"
     const DATA_API = {
+      24: {
+        url: 'https://script.google.com/macros/s/AKfycbywkYzrBUZIQFvi4oYIewy1YBBj97rHcP4JYw_ev6ZKTJnDXQlyfY_b8ZlbtjOMRdJymw/exec',
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/1HPMbkRCumyxQnKzisZGYjcuD80NEbGKZ4C8h-QNVFmE/edit',
+        tabs: [ { sheet: 'งาน ผชฟ', label: 'งาน ผชฟ', idCol: 'รหัสงาน', firstNumber: 'P70-0001', defaults: { 'สถานะ': 'รอดำเนินการ' } } ]
+      },
       7: {
         url: 'https://script.google.com/macros/s/AKfycbywkYzrBUZIQFvi4oYIewy1YBBj97rHcP4JYw_ev6ZKTJnDXQlyfY_b8ZlbtjOMRdJymw/exec',
         sheetUrl: 'https://docs.google.com/spreadsheets/d/1HPMbkRCumyxQnKzisZGYjcuD80NEbGKZ4C8h-QNVFmE/edit',
@@ -986,7 +1066,8 @@
       }
     };
     // ไฟล์แนบ (ผังงาน/เอกสาร) ของงาน WBS ในหัวข้อ #5 ใช้ Apps Script ตัวเดียวกับหัวข้อ #7
-    const WBS_ATTACH = { topics: [5, 25], url: DATA_API[7].url, wbsCol: 'WBS' };
+    const WBS_ATTACH = { topics: [5, 25, 24], url: DATA_API[7].url, keyCols: { 5: 'WBS', 25: 'WBS', 24: 'รหัสงาน' } };
+    const atKeyCol = () => WBS_ATTACH.keyCols[tpId] || 'WBS';
     // งบ WBS: โครงข่ายและรายการตัดงบ เก็บในชีตคุมเลขที่ผังผ่าน Apps Script ตัวเดียวกัน
     const BUDGET_WBS = { topic: 26, url: DATA_API[7].url, net: 'งบ WBS - โครงข่าย', cut: 'งบ WBS - รายการตัด' };
     const PIN_KEY = 'roietdash_pin';
@@ -1267,6 +1348,7 @@
         tpAnalyze(); tpBuildFilters();
         tpEl('tpMsg').textContent = 'โหลดเมื่อ ' + new Date().toLocaleString('th-TH') + ' • กดที่แถวเพื่อแก้ไข บันทึกแล้วจะลงชีตทันที';
         tpApply();
+        if (WBS_ATTACH.topics.includes(tpId)) loadAttachments();
       } catch (e) {
         if (seq !== tpSeq) return;
         if (/รหัส/.test(e.message)) { setPin(''); tpEl('tpPinBox').classList.remove('hidden'); tpEl('tpApiBar').classList.add('hidden'); }
@@ -1298,7 +1380,12 @@
       tpCols.forEach((c, i) => {
         if (c === SUB_COL) return;
         const w = document.createElement('label'); w.className = 'space-y-1 text-[11px] text-gray-500';
-        const v = row ? (row[i] || '') : '';
+        let v = row ? (row[i] || '') : '';
+        if (!row && tpTab) {
+          if (tpTab.idCol === c) v = nextNumberFor(i);
+          else if (tpTab.defaults && tpTab.defaults[c]) v = tpTab.defaults[c];
+          else if (/^วันที่รับ/.test(c)) v = new Date().toISOString().slice(0, 10);
+        }
         const long = v.length > 40 || /รายละเอียด|ชื่องาน/.test(c);
         if (long) w.className += ' sm:col-span-2';
         const sp = document.createElement('span'); sp.textContent = c; w.appendChild(sp);
@@ -1336,11 +1423,11 @@
 
     // ---- ไฟล์แนบของงาน WBS ----
     let atMap = {}, atLoadedFor = null, atCurrent = null;
-    const atUsable = () => WBS_ATTACH.topics.includes(tpId) && /^https:\/\/script\.google\.com\//.test(WBS_ATTACH.url) && tpCols.indexOf(WBS_ATTACH.wbsCol) >= 0;
+    const atUsable = () => WBS_ATTACH.topics.includes(tpId) && /^https:\/\/script\.google\.com\//.test(WBS_ATTACH.url) && tpCols.indexOf(atKeyCol()) >= 0;
     async function loadAttachments() {
       if (!/^https:\/\/script\.google\.com\//.test(WBS_ATTACH.url)) return;
       try {
-        const res = await fetch(WBS_ATTACH.url + '?action=attachments', { cache: 'no-store' });
+        const res = await fetch(WBS_ATTACH.url + '?action=attachments&pin=' + encodeURIComponent(getPin()), { cache: 'no-store' });
         const j = await res.json();
         if (!j.ok) throw new Error(j.error);
         atMap = {};
@@ -1350,8 +1437,9 @@
       if (WBS_ATTACH.topics.includes(tpId)) { tpApply(); if (atCurrent) drawAttachList(); }
     }
     function openAttach(row) {
-      const wi = tpCols.indexOf(WBS_ATTACH.wbsCol), di = tpCols.indexOf('คำอธิบาย');
-      atCurrent = { wbs: (row[wi] || '').trim(), desc: di >= 0 ? (row[di] || '') : '' };
+      const wi = tpCols.indexOf(atKeyCol()), di = ['คำอธิบาย', 'ชื่องาน'].map(c => tpCols.indexOf(c)).find(i => i >= 0);
+      atCurrent = { wbs: (row[wi] || '').trim(), desc: di != null && di >= 0 ? (row[di] || '') : '' };
+      if (!atCurrent.wbs) { tpEl('tpMsg').textContent = 'แถวนี้ยังไม่มี ' + atKeyCol() + ' จึงแนบไฟล์ไม่ได้'; return; }
       tpEl('atWbs').textContent = atCurrent.wbs;
       tpEl('atDesc').textContent = atCurrent.desc;
       tpEl('atFile').value = ''; tpEl('atMsg').textContent = 'ไฟล์ละไม่เกิน 20 MB • ทุกคนที่มีลิงก์แดชบอร์ดเปิดดูได้';
@@ -1654,6 +1742,40 @@
       });
     }
 
+
+    // ==============================
+    // กล่อง "งานค้างที่ต้องดูแล": งาน ผชฟ ที่ยังไม่เสร็จ (ต้องมี PIN เพราะมีเบอร์โทร)
+    // ==============================
+    async function loadPendingPcf() {
+      const box = document.getElementById('pcfList'), cnt = document.getElementById('pcfCount');
+      if (!box) return;
+      const api = apiFor(24);
+      const note = t => { box.textContent = ''; const p = document.createElement('p'); p.className = 'text-xs text-gray-400 p-2.5'; p.textContent = t; box.appendChild(p); };
+      if (!api) { note('ยังไม่ได้ตั้งค่างาน ผชฟ'); return; }
+      try {
+        const res = await fetch(api.url + '?action=pcfPending', { cache: 'no-store' });
+        const j = await res.json();
+        if (!j.ok) throw new Error(j.error || '');
+        const open = j.items || [];
+        cnt.textContent = open.length + ' งาน ผชฟ';
+        box.textContent = '';
+        if (!open.length) { note('ไม่มีงาน ผชฟ ค้าง'); return; }
+        open.slice(-5).reverse().forEach(v => {
+          const it = document.createElement('div'); it.className = 'p-2.5 rounded-xl bg-purple-50/70 hover:bg-purple-50 transition cursor-pointer'; it.onclick = () => openModalById(24);
+          const top = document.createElement('div'); top.className = 'flex items-start justify-between gap-2';
+          const name = document.createElement('p'); name.className = 'text-xs font-semibold text-gray-800'; name.textContent = v.name;
+          const st = document.createElement('span'); st.className = 'text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full shrink-0'; st.textContent = v.status || 'รอดำเนินการ';
+          top.appendChild(name); top.appendChild(st); it.appendChild(top);
+          const meta = document.createElement('div'); meta.className = 'mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-500';
+          const loc = document.createElement('span'); loc.textContent = '📍 ' + (v.loc || '-'); meta.appendChild(loc);
+          if (v.id) { const idt = document.createElement('span'); idt.textContent = v.id; meta.appendChild(idt); }
+          const at = document.createElement('span'); at.className = v.files ? 'text-sky-700 font-semibold' : 'text-gray-400'; at.textContent = v.files ? '📎 ' + v.files + ' ไฟล์' : '📎 ไม่มีเอกสาร'; meta.appendChild(at);
+          it.appendChild(meta); box.appendChild(it);
+        });
+        if (open.length > 5) { const more = document.createElement('button'); more.className = 'text-[11px] font-semibold text-purple-700 hover:underline'; more.textContent = 'ดูทั้งหมด ' + open.length + ' งาน'; more.onclick = () => openModalById(24); box.appendChild(more); }
+      } catch (e) { note('โหลดงาน ผชฟ ไม่ได้'); }
+    }
+
     function tpAnalyze() {
       const info = { num: [], filt: [], text: [], pct: [], plan: [], actual: [] };
       tpCols.forEach((c, i) => {
@@ -1754,7 +1876,7 @@
         { key: 'over', label: 'เบิกเกิน 100%', cls: 'bg-red-600 text-white', test: r => tpInfo.pct.some(i => num(r[i]) > 100) },
         { key: 'zero', label: 'ยังไม่เบิก (0%)', cls: 'bg-amber-100 text-amber-800', test: r => tpInfo.pct.every(i => num(r[i]) === 0) }
       ] : [];
-      if (atUsable() && atLoadedFor) { const wi = tpCols.indexOf(WBS_ATTACH.wbsCol); c.push({ key: 'att', label: 'มีผัง/เอกสาร', cls: 'bg-sky-100 text-sky-800', test: r => (atMap[(r[wi] || '').trim()] || []).length > 0 }); }
+      if (atUsable() && atLoadedFor) { const wi = tpCols.indexOf(atKeyCol()); c.push({ key: 'att', label: 'มีผัง/เอกสาร', cls: 'bg-sky-100 text-sky-800', test: r => (atMap[(r[wi] || '').trim()] || []).length > 0 }); }
       return c;
     };
 
@@ -1819,7 +1941,7 @@
       if (!tpCols.length) { tpEl('tpShown').textContent = ''; tpEl('tpMore').classList.add('hidden'); return; }
       const htr = head.insertRow();
       const th0 = document.createElement('th'); th0.className = 'py-2.5 px-3 text-left font-semibold text-gray-500'; th0.textContent = 'ลำดับ'; htr.appendChild(th0);
-      const withAt = atUsable(), wiAt = tpCols.indexOf(WBS_ATTACH.wbsCol);
+      const withAt = atUsable(), wiAt = tpCols.indexOf(atKeyCol());
       if (withAt) { const th = document.createElement('th'); th.className = 'py-2.5 px-3 text-left font-semibold text-gray-600 whitespace-nowrap'; th.textContent = 'ผัง/เอกสาร'; htr.appendChild(th); }
       tpCols.forEach((c, i) => {
         const th = document.createElement('th');
