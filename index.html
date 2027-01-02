@@ -305,40 +305,8 @@
             </button>
           </div>
 
-          <!-- ROW 2: DARK BANNER + PENDING TASKS SUMMARY -->
-          <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 lg:gap-5">
-            <!-- Dark Hero Banner (spans 2 cols) -->
-            <div class="xl:col-span-2 banner-gradient rounded-3xl p-6 lg:p-7 text-white relative overflow-hidden shadow-lg flex flex-col justify-between min-h-[210px]">
-              <!-- Decorative Glows -->
-              <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-amber-400/20 blur-3xl pointer-events-none"></div>
-              <div class="absolute right-20 -bottom-16 w-48 h-48 rounded-full bg-purple-400/20 blur-2xl pointer-events-none"></div>
-
-              <div class="relative z-10">
-                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1 rounded-full text-[11px] font-medium text-amber-200 mb-3">
-                  <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                  <span>PEA O&amp;M Smart Portal • กฟจ.ร้อยเอ็ด</span>
-                </div>
-                <h2 class="text-xl lg:text-2xl font-bold leading-snug">
-                  ระบบติดตามงบประมาณและแผนงาน<br class="hidden sm:block">แผนกปฏิบัติการและบำรุงรักษา (ผปบ.รอ.)
-                </h2>
-                <p class="text-xs lg:text-sm text-purple-100/85 mt-2 max-w-xl leading-relaxed">
-                  รวบรวมเครื่องมือสำคัญทั้ง 10 รายการ ตั้งแต่การคุมงบทำการ WBS, ปฏิทินงานดับไฟ, แผนงานแต่ละทีม ไปจนถึงงานละเมิดพาดสายสื่อสาร ในที่เดียว
-                </p>
-              </div>
-
-              <div class="relative z-10 flex flex-wrap items-center gap-2.5 mt-5">
-                <button onclick="openModalById(1)" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-purple-950 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-                  <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
-                  งบทำการ ผปบ.รอ. 2569
-                </button>
-                <button onclick="openModalById(4)" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur-sm border border-white/20 transition flex items-center gap-1.5">
-                  <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
-                  ปฏิทินงานดับไฟ
-                </button>
-
-              </div>
-            </div>
-
+          <!-- ROW 2: PENDING TASKS + CONSTRUCTION STATUS -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
             <!-- Pending Tasks Card (1 col) -->
             <div class="bg-white rounded-3xl p-5 border border-purple-100/80 shadow-card flex flex-col justify-between">
               <div class="flex items-center justify-between mb-3">
@@ -363,41 +331,24 @@
 
               </div>
             </div>
-          </div>
-
-          <!-- ROW 3: CHARTS (Line/Bar Chart + Doughnut Chart) -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5">
-            <!-- Budget & Operations Chart -->
-            <div class="lg:col-span-2 bg-white rounded-3xl p-5 border border-purple-100/80 shadow-card">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                <div>
-                  <h3 class="text-sm font-bold text-gray-900">ความเคลื่อนไหวการเบิกจ่ายงบประมาณและงานปฏิบัติการ (2569)</h3>
-                  <p class="text-[11px] text-gray-500">เปรียบเทียบ % การเบิกจ่ายงบทำการ และจำนวนงานที่ดำเนินการแล้วรายเดือน</p>
-                </div>
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg">
-                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> อัปเดต ธ.ค. 2569
-                </span>
-              </div>
-              <div class="h-64 w-full">
-                <canvas id="budgetTrendChart"></canvas>
-              </div>
-            </div>
 
             <!-- WBS / Construction Status Doughnut Chart -->
             <div class="bg-white rounded-3xl p-5 border border-purple-100/80 shadow-card flex flex-col">
-              <div class="mb-3">
-                <h3 class="text-sm font-bold text-gray-900">สถานะงานก่อสร้าง &amp; WBS</h3>
-                <p class="text-[11px] text-gray-500">Dashboard สถานะงานก่อสร้าง กฟจ.รอ.</p>
+              <div class="mb-3 flex items-start justify-between gap-2">
+                <div>
+                  <h3 id="wbsTitle" class="text-sm font-bold text-gray-900">งาน WBS แยกตามสถานะผู้ใช้</h3>
+                  <p id="wbsSub" class="text-[11px] text-gray-500">คำนวณจากชีต 05</p>
+                </div>
+                <button onclick="openModalById(5)" class="text-[11px] font-semibold text-purple-700 hover:underline whitespace-nowrap">ดูรายการ</button>
+              </div>
+              <div class="flex gap-1 p-1 bg-purple-50 rounded-xl mb-2 text-[11px] font-semibold">
+                <button data-wbsmode="status" onclick="setWbsMode('status')" class="flex-1 px-2 py-1.5 rounded-lg">สถานะผู้ใช้</button>
+                <button data-wbsmode="pct" onclick="setWbsMode('pct')" class="flex-1 px-2 py-1.5 rounded-lg">% เบิกจ่าย</button>
               </div>
               <div class="h-48 w-full relative flex-1 flex items-center justify-center">
                 <canvas id="wbsDoughnutChart"></canvas>
               </div>
-              <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-gray-100 text-[11px]">
-                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-700"></span>เสร็จสิ้น (48%)</div>
-                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>กำลังดำเนินการ (32%)</div>
-                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>รอจัดซื้อ/PR PO (14%)</div>
-                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>ชะลอ/แก้ไข (6%)</div>
-              </div>
+              <div id="wbsLegend" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-700"><span class="text-gray-400">กำลังโหลด…</span></div>
             </div>
           </div>
 
@@ -902,92 +853,8 @@
     // CHARTS (Chart.js)
     // ==============================
     function initCharts() {
-      // 1. Budget & Operations Trend Chart
-      const ctx1 = document.getElementById('budgetTrendChart').getContext('2d');
-      new Chart(ctx1, {
-        type: 'bar',
-        data: {
-          labels: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'],
-          datasets: [
-            {
-              label: 'งบทำการเบิกจ่ายสะสม (%)',
-              data: [8, 15, 22, 31, 39, 47, 53, 60, 66, 71, 75, 78.5],
-              type: 'line',
-              borderColor: '#6A1B9A',
-              backgroundColor: 'rgba(106, 27, 154, 0.12)',
-              borderWidth: 2.5,
-              tension: 0.35,
-              fill: true,
-              pointRadius: 3.5,
-              pointBackgroundColor: '#6A1B9A',
-              yAxisID: 'y',
-            },
-            {
-              label: 'จำนวนงานปฏิบัติการ (งาน)',
-              data: [18, 22, 26, 19, 28, 31, 24, 29, 27, 25, 30, 23],
-              backgroundColor: 'rgba(245, 158, 11, 0.85)',
-              borderRadius: 6,
-              barPercentage: 0.55,
-              yAxisID: 'y1',
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: {
-              position: 'top',
-              align: 'end',
-              labels: { boxWidth: 10, font: { family: 'Prompt', size: 11 } }
-            }
-          },
-          scales: {
-            x: {
-              grid: { display: false },
-              ticks: { font: { family: 'Prompt', size: 11 } }
-            },
-            y: {
-              position: 'left',
-              min: 0,
-              max: 100,
-              grid: { color: '#F3E8FF' },
-              ticks: { callback: v => v + '%', font: { family: 'Prompt', size: 10 } }
-            },
-            y1: {
-              position: 'right',
-              min: 0,
-              max: 40,
-              grid: { display: false },
-              ticks: { font: { family: 'Prompt', size: 10 } }
-            }
-          }
-        }
-      });
-
-      // 2. WBS / Construction Status Doughnut Chart
-      const ctx2 = document.getElementById('wbsDoughnutChart').getContext('2d');
-      new Chart(ctx2, {
-        type: 'doughnut',
-        data: {
-          labels: ['เสร็จสิ้น', 'กำลังดำเนินการ', 'รอจัดซื้อ/PR PO', 'ชะลอ/แก้ไข'],
-          datasets: [{
-            data: [48, 32, 14, 6],
-            backgroundColor: ['#6A1B9A', '#F59E0B', '#0EA5E9', '#F43F5E'],
-            borderWidth: 0,
-            hoverOffset: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '68%',
-          plugins: {
-            legend: { display: false }
-          }
-        }
-      });
+      // 2. สถานะการเบิกจ่ายงาน WBS: คำนวณจากชีต 05
+      loadWbsDoughnut();
     }
 
     // ==============================
@@ -1244,6 +1111,14 @@
         }
         tpAnalyze();
         tpBuildFilters();
+        if (tpPendingFilter) {
+          const fi = tpCols.indexOf(tpPendingFilter.col);
+          if (fi >= 0 && tpInfo.filt.includes(fi)) {
+            tpF.sel[fi] = tpPendingFilter.value;
+            const sel = tpEl('tpFilters').querySelector('select[data-col="' + fi + '"]'); if (sel) sel.value = tpPendingFilter.value;
+          }
+          tpPendingFilter = null;
+        }
         tpEl('tpMsg').textContent = 'โหลดเมื่อ ' + new Date().toLocaleString('th-TH') + (tpRows.length ? '' : ' • ยังไม่มีข้อมูลจริงในชีตนี้ กด "Google Sheets" เพื่อเพิ่มข้อมูล');
         tpApply();
       } catch (e) {
@@ -1389,6 +1264,7 @@
         tpRows.forEach(r => { const v = (r[i] || '').trim() || '(ว่าง)'; counts[v] = (counts[v] || 0) + 1; });
         const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'ทั้งหมด'; sel.appendChild(o0);
         Object.keys(counts).sort((a, b) => a.localeCompare(b, 'th')).forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v + ' (' + counts[v] + ')'; sel.appendChild(o); });
+        sel.dataset.col = i;
         sel.onchange = () => { if (sel.value) tpF.sel[i] = sel.value; else delete tpF.sel[i]; tpLimit = 200; tpApply(); };
         mk(tpCols[i], sel);
       });
@@ -1565,6 +1441,82 @@
     openModalById = function (id) { openTopicPage(id); };
     window.addEventListener('load', () => { const m = /^#t(\d+)$/.exec(location.hash); if (m && menuItems.some(x => x.id === Number(m[1]))) openTopicPage(Number(m[1])); });
 
+
+    // ==============================
+    // กราฟวงกลม: แบ่งงาน WBS ตาม % เบิกจ่าย (Actual ÷ Plan) จากชีต 05
+    // ==============================
+    let wbsChart = null, wbsData = null, wbsMode = 'status';
+    // ใส่คำอธิบายรหัสสถานะผู้ใช้ได้ที่นี่ เช่น C1: 'รออนุมัติ'
+    const USER_STATUS_LABELS = {};
+    const STATUS_COLORS = ['#7c3aed', '#f59e0b', '#0ea5e9', '#f43f5e', '#10b981', '#6366f1', '#ec4899', '#84cc16', '#14b8a6', '#9ca3af'];
+    async function loadWbsDoughnut() {
+      try {
+        const { rows, col } = await sheetRows(5);
+        wbsData = { rows, col };
+      } catch (e) { wbsData = null; }
+      drawWbsDoughnut();
+    }
+    function setWbsMode(m) { wbsMode = m; drawWbsDoughnut(); }
+    function drawWbsDoughnut() {
+      const legend = document.getElementById('wbsLegend'), sub = document.getElementById('wbsSub'), title = document.getElementById('wbsTitle');
+      document.querySelectorAll('[data-wbsmode]').forEach(b => { const on = b.dataset.wbsmode === wbsMode; b.classList.toggle('bg-white', on); b.classList.toggle('text-purple-800', on); b.classList.toggle('shadow-sm', on); b.classList.toggle('text-gray-500', !on); });
+      if (!wbsData) { legend.textContent = 'อ่านชีต 05 ไม่ได้'; return; }
+      const { rows, col } = wbsData;
+      let groups = [], filterCol = null;
+      if (wbsMode === 'status') {
+        title.textContent = 'งาน WBS แยกตามสถานะผู้ใช้';
+        const si = col('สถานะผู้ใช้');
+        if (si < 0) { legend.textContent = 'ไม่พบคอลัมน์ "สถานะผู้ใช้" ในชีต 05'; return; }
+        const cnt = {};
+        rows.forEach(r => { const k = (r[si] || '').trim() || '(ว่าง)'; cnt[k] = (cnt[k] || 0) + 1; });
+        groups = Object.keys(cnt).sort((a, b) => a.localeCompare(b)).map((k, i) => ({ key: k, label: k + (USER_STATUS_LABELS[k] ? ' ' + USER_STATUS_LABELS[k] : ''), color: STATUS_COLORS[i % STATUS_COLORS.length], n: cnt[k] }));
+        filterCol = 'สถานะผู้ใช้';
+      } else {
+        title.textContent = 'งาน WBS แยกตาม % เบิกจ่าย';
+        const pp = col('Plan พัสดุ'), pk = col('Plan คชน.'), ap = col('Actual พัสดุ'), ak = col('Actual คชน.');
+        if ([pp, pk, ap, ak].some(x => x < 0)) { legend.textContent = 'ไม่พบคอลัมน์ Plan/Actual ในชีต 05'; return; }
+        const bands = [
+          { key: 'zero', label: 'ยังไม่เบิก (0%)', color: '#f43f5e', n: 0 },
+          { key: 'lo', label: 'เบิก 1–49%', color: '#f59e0b', n: 0 },
+          { key: 'mid', label: 'เบิก 50–99%', color: '#7c3aed', n: 0 },
+          { key: 'full', label: 'เบิก 100% ขึ้นไป', color: '#10b981', n: 0 },
+          { key: 'noplan', label: 'ไม่มียอด Plan', color: '#9ca3af', n: 0 }
+        ];
+        const by = Object.fromEntries(bands.map(b => [b.key, b]));
+        rows.forEach(r => {
+          const P = num(r[pp]) + num(r[pk]), A = num(r[ap]) + num(r[ak]);
+          if (!P) { by.noplan.n++; return; }
+          const p = A / P * 100;
+          by[p <= 0 ? 'zero' : p < 50 ? 'lo' : p < 100 ? 'mid' : 'full'].n++;
+        });
+        groups = bands.filter(b => b.n > 0);
+      }
+      const total = rows.length;
+      legend.textContent = '';
+      if (!total) { legend.textContent = 'ยังไม่มีข้อมูลในชีต 05'; return; }
+      groups.forEach(g => {
+        const d = document.createElement(filterCol ? 'button' : 'div'); d.className = 'flex items-center gap-1.5 text-left' + (filterCol ? ' hover:text-purple-700' : '');
+        if (filterCol) d.onclick = () => openTopicFiltered(5, filterCol, g.key);
+        const dot = document.createElement('span'); dot.className = 'w-2.5 h-2.5 rounded-full shrink-0'; dot.style.background = g.color;
+        const t = document.createElement('span'); t.textContent = g.label + ' ' + g.n + ' งาน (' + (g.n / total * 100).toFixed(0) + '%)';
+        d.appendChild(dot); d.appendChild(t); legend.appendChild(d);
+      });
+      sub.textContent = 'ทั้งหมด ' + total.toLocaleString('th-TH') + ' งาน • ' + (filterCol ? 'กดที่กลุ่มเพื่อดูรายการ' : 'คิดจาก Actual ÷ Plan ของแต่ละงาน');
+      const ctx = document.getElementById('wbsDoughnutChart').getContext('2d');
+      if (wbsChart) wbsChart.destroy();
+      wbsChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: { labels: groups.map(g => g.label), datasets: [{ data: groups.map(g => g.n), backgroundColor: groups.map(g => g.color), borderColor: '#ffffff', borderWidth: 2, hoverOffset: 6 }] },
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: '68%',
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + c.label + ': ' + c.parsed + ' งาน' } } },
+          onClick: (ev, els) => { if (filterCol && els.length) openTopicFiltered(5, filterCol, groups[els[0].index].key); else openModalById(5); }
+        }
+      });
+    }
+    // เปิดหน้าเต็มจอของหัวข้อ แล้วตั้งตัวกรองให้ทันทีหลังโหลด
+    let tpPendingFilter = null;
+    function openTopicFiltered(id, colName, value) { tpPendingFilter = { col: colName, value }; openTopicPage(id); }
     // ==============================
     window.addEventListener('DOMContentLoaded', () => {
       renderQuickAccessBar();
