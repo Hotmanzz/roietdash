@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Dashboard ผปบ.รอ | แผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด</title>
-  <meta name="claude:search" content="Operations and maintenance dashboard for the Roi Et provincial electricity office (PEA), fiscal year 2569. Shows budget and WBS usage, a per-topic data repository with CSV import, outage schedules and reports with KPI cards and charts, plus a searchable menu of 10 tools. Purple and amber theme, Thai language." />
+  <meta name="claude:search" content="Operations and maintenance dashboard for the Roi Et provincial electricity office (PEA), fiscal year 2569. Shows budget and WBS usage, a per-topic data repository with CSV import, outage schedules and reports with KPI cards and charts, plus a searchable menu of 11 tools. Purple and amber theme, Thai language." />
 
   <!-- Google Fonts: Prompt & Sarabun -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,13 +137,13 @@
         <button data-view="budget" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
           <i data-lucide="wallet" class="w-4 h-4 text-purple-600"></i>
           <span>งบประมาณ &amp; WBS</span>
-          <span class="ml-auto text-[11px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-semibold">2</span>
+          <span class="ml-auto text-[11px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-semibold">4</span>
         </button>
 
         <button data-view="operations" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
           <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-600"></i>
           <span>แผนงาน &amp; ปฏิบัติการ</span>
-          <span class="ml-auto text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">7</span>
+          <span class="ml-auto text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">6</span>
         </button>
 
 
@@ -156,7 +156,7 @@
         <button data-view="repo" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-purple-50 transition-all">
           <i data-lucide="database" class="w-4 h-4 text-purple-600"></i>
           <span>คลังข้อมูล</span>
-          <span class="ml-auto text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">10</span>
+          <span class="ml-auto text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">11</span>
         </button>
 
 
@@ -224,7 +224,7 @@
 
           <button onclick="openAllLinksView()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-purple-100 text-purple-800 text-xs font-semibold hover:bg-purple-200 transition">
             <i data-lucide="grid" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">ทั้งหมด 10 หัวข้อ</span>
+            <span class="hidden sm:inline">ทั้งหมด 11 หัวข้อ</span>
           </button>
         </div>
       </header>
@@ -352,7 +352,7 @@
             </div>
           </div>
 
-          <!-- ROW 5: QUICK ACCESS BAR (ALL 10 TOPICS) -->
+          <!-- ROW 5: QUICK ACCESS BAR (ALL 11 TOPICS) -->
           <div class="bg-white rounded-3xl p-5 border border-purple-100/80 shadow-card">
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center gap-2">
@@ -360,7 +360,7 @@
                   <i data-lucide="layout-grid" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <h3 class="text-sm font-bold text-gray-900">เมนูด่วนทั้งหมด (ครบทั้ง 10 หัวข้อ ผปบ.รอ.)</h3>
+                  <h3 class="text-sm font-bold text-gray-900">เมนูด่วนทั้งหมด (ครบทั้ง 11 หัวข้อ ผปบ.รอ.)</h3>
                   <p class="text-[11px] text-gray-500">คลิกที่ปุ่มใดก็ได้เพื่อเปิดดูรายละเอียดและข้อมูลจำลอง</p>
                 </div>
               </div>
@@ -591,13 +591,14 @@
 
   <script>
     // ==============================
-    // DATA: ALL 10 ITEMS FOR ผปบ.รอ.
+    // DATA: ALL 11 ITEMS FOR ผปบ.รอ.
     // ==============================
     const menuItems = [
       { id: 1, title: 'งบทำการ ผปบ.รอ ประจำปี 2569', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'wallet', status: 'เบิกจ่ายแล้ว 78.5%', metric: 'ปีงบประมาณ 2569', desc: 'ติดตามยอดจัดสรร การเบิกจ่ายจริง และยอดคงเหลือของงบทำการแผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด ประจำปี 2569' },
       { id: 3, title: 'WBS คุมงานจ้าง PM', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'briefcase', status: 'กำลังคุม 18 งาน', metric: 'ปิดงานแล้ว 11', desc: 'ควบคุมหมายเลข WBS และงบประมาณสำหรับงานจ้างบำรุงรักษาเชิงป้องกัน (Preventive Maintenance) ในพื้นที่ กฟจ.รอ.' },
+      { id: 5, title: 'งานปรับปรุงระบบจำหน่ายและงานย้ายแนว', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'bar-chart-3', status: 'ดูรายการในชีต', metric: 'งาน WBS', desc: 'ติดตามงาน WBS งานปรับปรุงระบบจำหน่ายและงานย้ายแนว ยอด Plan / Actual และ % เบิกจ่ายของแต่ละงาน พร้อมผังงานและเอกสาร' },
+      { id: 25, title: 'งบอุปกรณ์เสื่อมสภาพ', category: 'budget', catLabel: 'งบประมาณ & WBS', icon: 'wrench', status: 'ดูรายการในชีต', metric: 'งบอุปกรณ์เสื่อมสภาพ', desc: 'ติดตามงาน WBS งบเปลี่ยนอุปกรณ์เสื่อมสภาพ ยอด Plan / Actual และ % เบิกจ่ายของแต่ละงาน พร้อมผังงานและเอกสาร' },
       { id: 4, title: 'ปฏิทินงานดับไฟ', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'calendar-days', status: 'เดือนนี้ 14 แผนงาน', metric: 'ดำเนินการแล้ว 11', desc: 'ตารางแผนงานดับไฟเพื่อปฏิบัติงานซ่อมแซมและปรับปรุงระบบจำหน่ายของ ผปบ.รอ. กฟจ.ร้อยเอ็ด' },
-      { id: 5, title: 'Dashboard สถานะงานก่อสร้าง กฟจ.รอ', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'bar-chart-3', status: 'ความก้าวหน้าเฉลี่ย 82%', metric: '24 โครงการ', desc: 'รายงานภาพรวมความคืบหน้าโครงการก่อสร้างและขยายเขตระบบจำหน่ายไฟฟ้าในพื้นที่จังหวัดร้อยเอ็ด' },
       { id: 7, title: 'คุมเลขที่ผัง 2570', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'map', status: 'ออกเลขล่าสุด รอ.148', metric: 'รวม 148 ผัง', desc: 'ทะเบียนคุมการออกเลขที่ผังระบบจำหน่ายและงานออกแบบประจำปี 2570 ของ ผปบ.รอ.' },
       { id: 9, title: 'แผนงานแต่ละทีม ผปบ.', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'users', status: 'อัปเดตประจำวัน', metric: '5 ทีมปฏิบัติงาน', desc: 'สรุปภารกิจประจำวันและพื้นที่รับผิดชอบของทีมช่างแต่ละชุดในสังกัดแผนกปฏิบัติการและบำรุงรักษา กฟจ.รอ.' },
       { id: 12, title: 'สถานะงานละเมิดพาดสายสื่อสาร', category: 'operations', catLabel: 'แผนงาน & ปฏิบัติการ', icon: 'cable', status: 'ค้างดำเนินการ 9 จุด', metric: 'แก้ไขแล้ว 21 จุด', desc: 'ติดตามความคืบหน้าการแจ้งเตือนและรื้อถอนสายสื่อสารที่พาดละเมิดบนเสาไฟฟ้าของ กฟภ.' },
@@ -607,10 +608,10 @@
     ];
 
     const categoryMeta = {
-      budget: { title: 'งบประมาณ & WBS', desc: 'ติดตามงบทำการและ WBS คุมงานจ้าง PM ของ ผปบ.รอ. กฟจ.ร้อยเอ็ด' },
-      operations: { title: 'แผนงาน & ปฏิบัติการ', desc: 'ปฏิทินงานดับไฟ สถานะงานก่อสร้าง แผนงานแต่ละทีม คุมเลขที่ผัง งานละเมิดพาดสายสื่อสาร และงานคำร้อง ผชฟ' },
+      budget: { title: 'งบประมาณ & WBS', desc: 'ติดตามงบทำการ WBS คุมงานจ้าง PM งานปรับปรุงระบบจำหน่ายและงานย้ายแนว และงบอุปกรณ์เสื่อมสภาพ ของ ผปบ.รอ. กฟจ.ร้อยเอ็ด' },
+      operations: { title: 'แผนงาน & ปฏิบัติการ', desc: 'ปฏิทินงานดับไฟ แผนงานแต่ละทีม คุมเลขที่ผัง งานละเมิดพาดสายสื่อสาร และงานคำร้อง ผชฟ' },
       reports: { title: 'รายงาน & เอกสาร', desc: 'รายงานผลการสำรวจระบบจำหน่าย' },
-      all: { title: 'รวมเมนูทั้งหมด (10 หัวข้อ)', desc: 'แสดงทุกระบบและลิงก์งานของแผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด' }
+      all: { title: 'รวมเมนูทั้งหมด (11 หัวข้อ)', desc: 'แสดงทุกระบบและลิงก์งานของแผนกปฏิบัติการและบำรุงรักษา กฟจ.ร้อยเอ็ด' }
     };
 
     // ==============================
@@ -696,7 +697,7 @@
     });
 
     // ==============================
-    // QUICK ACCESS BAR (ALL 10)
+    // QUICK ACCESS BAR (ALL 11)
     // ==============================
     function renderQuickAccessBar() {
       const container = document.getElementById('quickMenuAllContainer');
@@ -900,12 +901,13 @@
       5: '1WqqozfX9_w8OOyQgwEp2LdhxghwfkEAXfqet7HWwFDk',
       7: '1Pzi4Zq_XWoXp_zxIJii8m0o1EsolNGcrRZ7E5S7b_hQ',
       9: '1N84ehv-LpL84QOcfCZx7wpUxFsNCiB9UEHTU5_L1Q_M', 12: '1FQ69eMeQtA876Ow6ihCa1nE0-93gPIElBMjgXVicLf0', 14: '1bAwJDlOQFK9iC000whcE065Tce4MZYCQQoScfafRDpA',
-      19: '1q8vJDQw-vOSVISKFMUsDHUq_rF80P62tUIIEXuRrGZA', 24: '12JMacn1vmA-ZR9Ibf2J4vqaSarOxdxoM6fYdT98uEgc'
+      19: '1q8vJDQw-vOSVISKFMUsDHUq_rF80P62tUIIEXuRrGZA', 24: '12JMacn1vmA-ZR9Ibf2J4vqaSarOxdxoM6fYdT98uEgc', 25: '11ofQamTpAZL_ypqmrsEfw0qYVFUFs-tZeNp4Xup_lMg'
     };
     const PUB_CSV = {};
     // ลิงก์ระบบภายนอกของแต่ละหัวข้อ (ผู้ใช้ล็อกอินเองที่เว็บนั้น)
     const EXT_LINKS = {
-      5: { label: 'เปิดระบบ WBS Tracking', url: 'https://wbs-tracking.web.app/' }
+      5: { label: 'เปิดระบบ WBS Tracking', url: 'https://wbs-tracking.web.app/' },
+      25: { label: 'เปิดระบบ WBS Tracking', url: 'https://wbs-tracking.web.app/' }
     };
     // หัวข้อที่อ่าน/แก้ข้อมูลผ่าน Apps Script (ใส่ URL เว็บแอปที่ลงท้าย /exec)
     // numberCol = คอลัมน์เลขที่ที่จองไว้ล่วงหน้า ใช้กับปุ่ม "ขอเลขใหม่"
@@ -922,7 +924,7 @@
       }
     };
     // ไฟล์แนบ (ผังงาน/เอกสาร) ของงาน WBS ในหัวข้อ #5 ใช้ Apps Script ตัวเดียวกับหัวข้อ #7
-    const WBS_ATTACH = { topic: 5, url: DATA_API[7].url, wbsCol: 'WBS' };
+    const WBS_ATTACH = { topics: [5, 25], url: DATA_API[7].url, wbsCol: 'WBS' };
     const PIN_KEY = 'roietdash_pin';
     const getPin = () => { try { return localStorage.getItem(PIN_KEY) || ''; } catch (e) { return ''; } };
     const setPin = v => { try { v ? localStorage.setItem(PIN_KEY, v) : localStorage.removeItem(PIN_KEY); } catch (e) {} };
@@ -1152,7 +1154,7 @@
         }
         tpEl('tpMsg').textContent = 'โหลดเมื่อ ' + new Date().toLocaleString('th-TH') + (tpRows.length ? '' : ' • ยังไม่มีข้อมูลจริงในชีตนี้ กด "Google Sheets" เพื่อเพิ่มข้อมูล');
         tpApply();
-        if (n === WBS_ATTACH.topic) loadAttachments();
+        if (WBS_ATTACH.topics.includes(n)) loadAttachments();
       } catch (e) {
         if (seq !== tpSeq) return;
         tpRows = []; tpCols = [];
@@ -1263,7 +1265,7 @@
 
     // ---- ไฟล์แนบของงาน WBS ----
     let atMap = {}, atLoadedFor = null, atCurrent = null;
-    const atUsable = () => tpId === WBS_ATTACH.topic && /^https:\/\/script\.google\.com\//.test(WBS_ATTACH.url) && tpCols.indexOf(WBS_ATTACH.wbsCol) >= 0;
+    const atUsable = () => WBS_ATTACH.topics.includes(tpId) && /^https:\/\/script\.google\.com\//.test(WBS_ATTACH.url) && tpCols.indexOf(WBS_ATTACH.wbsCol) >= 0;
     async function loadAttachments() {
       if (!/^https:\/\/script\.google\.com\//.test(WBS_ATTACH.url)) return;
       try {
@@ -1274,7 +1276,7 @@
         j.files.forEach(f => { (atMap[f.wbs] = atMap[f.wbs] || []).push(f); });
         atLoadedFor = Date.now();
       } catch (e) { atMap = {}; atLoadedFor = null; }
-      if (tpId === WBS_ATTACH.topic) { tpApply(); if (atCurrent) drawAttachList(); }
+      if (WBS_ATTACH.topics.includes(tpId)) { tpApply(); if (atCurrent) drawAttachList(); }
     }
     function openAttach(row) {
       const wi = tpCols.indexOf(WBS_ATTACH.wbsCol), di = tpCols.indexOf('คำอธิบาย');
